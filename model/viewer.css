@@ -87,3 +87,39 @@
  .mi-screen[data-mode="1"] .mi-plane>*{max-height:28vh}
  .mi-screen[data-mode="1"] .mi-cell{padding:13px}
 }
+
+.mi-object,.mi-choose,.mi-filebar{display:flex;align-items:center;gap:9px}
+.mi-object{flex-wrap:wrap;padding:12px 0 22px;gap:13px}
+.mi-object [hidden]{display:none!important}
+.mi-choose{gap:0;min-width:0}
+.mi-object button,.mi-object select,.mi-filebar button,.mi-filebar a{border-radius:7px;color:#f5f5f5;font:inherit;font-size:1rem;border:1px solid #404044;background:#171719;line-height:1.3;cursor:pointer;min-height:44px;padding:9px 14px;text-align:center}
+.mi-choose button{font-size:1.6rem;padding:0 14px}
+.mi-choose button:first-child{border-radius:7px 0 0 7px}
+.mi-choose button:last-child{border-radius:0 7px 7px 0}
+.mi-choose select{width:clamp(225px,23vw,354px);text-align:left;border-inline:0;border-radius:0;color:#fff;font-weight:600;color-scheme:dark}
+.mi-object .mi-original{margin-left:auto;color:var(--hot);font-weight:600;background:none;border-color:#6f4432}
+.mi-object img{border-radius:6px;object-fit:cover}
+.mi-status,.mi-filebar span{font-size:.85rem;color:#a9a9ad}
+.mi-screen[aria-busy="true"]{visibility:hidden}
+.mi-files{margin:auto;width:min(96vw,1300px);padding:14px}
+.mi-files img{height:min(70dvh,1100px);object-fit:contain}
+.mi-filebar{justify-content:center;margin-top:12px;flex-wrap:wrap}
+.mi-filebar a{color:var(--hot);text-decoration:none}
+.mi-filebar button:disabled{opacity:.4;cursor:default}
+@media(max-width:965px){
+ .mi-status{order:4;width:100%}.mi-object{gap:8px;padding-block:4px 14px}
+}
+@media(max-width:740px){
+ .mi-object{display:grid;grid-template-columns:53px minmax(0,1fr);gap:8px}
+ .mi-object img{width:53px;height:41px}
+ .mi-choose select{width:0;flex:1;font-size:.88rem;padding-inline:7px}
+ .mi-choose{grid-column:2}.mi-choose:first-child,.mi-thumb[hidden]+.mi-choose{grid-column:1/-1}
+ .mi-choose button{padding-inline:10px}
+ .mi-object .mi-original,.mi-object .mi-status{grid-column:1/-1}
+ .mi-object .mi-original{font-size:.85rem;min-height:35px;padding:6px 11px;width:100%}
+ .mi-object .mi-status{font-size:.75rem;text-align:center}
+ .mi-filebar{gap:6px}.mi-filebar span{width:100%;text-align:center}
+ .mi-filebar button,.mi-filebar a{font-size:.82rem;min-height:38px;padding:8px}
+ .mi-files img{height:58dvh}
+}
+

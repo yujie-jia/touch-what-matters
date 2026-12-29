@@ -1,12 +1,14 @@
 /* Real three-press sample. The explorer only draws the selected representation. */
 (() => {
-  const host = document.getElementById('model-inputs'), rows = window.twmPresses;
+  const host = document.getElementById('model-inputs');
+  let rows=window.twmPresses, object='N', base='model/';
+  window.twmObjects={N:rows};
   if (!host || !rows) return;
   const $ = cls => host.querySelector('.mi-'+cls);
   const tr = (en,zh) => document.documentElement.lang.startsWith('zh') ? zh : en;
   const stages = ['#6aaeff','#ffb263','#4cd9bd'];
   const soft='#b7bcc4', white='#f6f7f8', hot='#ff7947';
-  let mode=5, round=0, frame=0, grid=false, page=0, sub=0, speed=1, playing=false, raf, epoch;
+  let mode=3, round=0, frame=0, grid=false, page=0, sub=0, speed=1, playing=false, raf, epoch;
   let r=rows[0], plots=[], range, counter, playButton;
   const frames=new Map();
   const closest=t=>r.ms.reduce((best,v,i)=>Math.abs(v-t)<Math.abs(r.ms[best]-t)?i:best,0);
@@ -26,6 +28,121 @@
     b.addEventListener('click',fn);
     return b;
   }
+  const {labels:names,inputs}=window.twmCatalog;
+  const objects=Object.keys(names);
+  const objectRow=tag(host,'div','object');
+  $('tabs').before(objectRow);
+  const thumb=tag(objectRow,'img','thumb');
+  thumb.width=75;thumb.height=50;thumb.alt='';
+  const controls=tag(objectRow,'div','choose');
+  const prev=button(controls,'‹',()=>step(-1));
+  const select=tag(controls,'select');
+  const next=button(controls,'›',()=>step(1));
+  const report=tag(objectRow,'span','status');
+  report.setAttribute('role','status');
+  const sheets=button(objectRow,'',inspect,undefined,'original');
+  const pending=new Map();
+  let request=0,progress='',desired=object;
+  const folder=id=>id==='N'?'model/':'model/objects/'+id+'/';
+  const title=id=>(id==='control'?'':id+'  ·  ')+tr(...names[id]);
+  function choose(){
+    prev.setAttribute('aria-label',tr('Previous object','上一个物体'));
+    next.setAttribute('aria-label',tr('Next object','下一个物体'));
+    select.setAttribute('aria-label',tr('Review object','选择审阅物体'));
+    if(select.lang!==document.documentElement.lang || !select.length){
+      select.lang=document.documentElement.lang;
+      select.replaceChildren();
+      for(const id of objects)select.add(new Option(title(id),id));
+    }
+    select.value=desired;
+    const busy=progress==='loading',control=object==='control';
+    thumb.hidden=control||busy;
+    if(!thumb.hidden && thumb.dataset.id!==object){
+      thumb.src='human/'+object+'.webp';thumb.dataset.id=object;
+    }
+    report.textContent=busy?tr('Loading…','加载中…'):progress==='error'?tr('Could not load. Select again.','加载失败，请重新选择'):control?tr('Control · unscored','空压对照 · 不计分'):tr('Object photo for review only','实物照片仅供审阅');
+    sheets.hidden=control;
+    sheets.disabled=busy;
+    if(!control)sheets.textContent=tr('Model input','模型实收图片')+'  ·  '+inputs[object]['R'+mode].length+tr(' images',' 张')+'  ↗';
+    for(const cls of ['screen','head','transport','explain'])$(cls).inert=busy;
+    $('screen').setAttribute('aria-busy',String(busy));
+    host.dataset.object=object;
+  }
+  function step(d){
+    const i=objects.indexOf(desired);
+    load(objects[(i+d+objects.length)%objects.length]);
+  }
+  function get(id){
+    if(window.twmObjects[id])return Promise.resolve(window.twmObjects[id]);
+    if(!pending.has(id)){
+      const job=new Promise((resolve,reject)=>{
+        const s=document.createElement('script');
+        s.src=folder(id)+'presses.js';
+        s.onload=()=>window.twmObjects[id]?.length===3 ? resolve(window.twmObjects[id]) : reject();
+        s.onerror=reject;
+        document.head.append(s);
+      }).finally(()=>pending.delete(id));
+      pending.set(id,job);
+    }
+    return pending.get(id);
+  }
+  async function load(id){
+    const n=++request,t=r.ms[frame];
+    stop();desired=id;progress='loading';choose();
+    let data;
+    try{data=await get(id)}catch{
+      if(n===request){desired=object;progress='error';choose()}
+      return;
+    }
+    if(n!==request)return;
+    object=id;base=folder(id);rows=data;r=rows[round];
+    frame=closest(t);frames.clear();previews.clear();
+    progress='';render();
+  }
+  select.onchange=()=>load(select.value);
+  function inspect(){
+    if(object==='control')return;
+    stop();
+    const files=inputs[object]['R'+mode],n=files.length;
+    const count=[0,4,1,5,1,6][mode];
+    let offset=round*count+(mode===1?1:0);
+    if(grid&&[1,3,5].includes(mode))offset+=page+(mode===1?0:1);
+    const dialog=tag(host,'dialog','zoom');
+    dialog.classList.add('mi-files');
+    const head=tag(dialog,'div','headline');
+    const name=tag(head,'strong');
+    button(head,tr('Close ×','关闭 ×'),()=>dialog.close());
+    const image=tag(dialog,'img');
+    const nav=tag(dialog,'div','filebar');
+    const left=button(nav,tr('‹ Previous','‹ 上一张'),()=>show(offset-1));
+    const link=tag(nav,'a','',tr('Full resolution ↗','打开原图 ↗'));
+    link.target='_blank';link.rel='noopener';
+    const right=button(nav,tr('Next ›','下一张 ›'),()=>show(offset+1));
+    const status=tag(nav,'span');
+    status.setAttribute('aria-live','polite');
+    function show(j){
+      offset=Math.max(0,Math.min(n-1,j));
+      const i=offset-(mode===1?1:0);
+      const cycle=i<0?tr('Reference','参考帧'):tr('Press ','按压 ')+(1+Math.floor(i/count));
+      name.textContent=object+'  /  R'+mode+'  ·  '+cycle+'  ·  '+(offset+1)+' / '+n;
+      left.disabled=offset===0;right.disabled=offset===n-1;
+      status.textContent=tr('Loading…','加载中…');
+      image.alt=name.textContent;
+      image.onload=()=>{status.textContent=image.naturalWidth+' × '+image.naturalHeight};
+      image.onerror=()=>{status.textContent=tr('Unavailable','图片未载入')};
+      image.src=link.href='model/input/'+files[offset]+'.jpg';
+    }
+    dialog.onkeydown=e=>{
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();show(offset+(e.key==='ArrowLeft'?-1:1));
+      }
+    };
+    dialog.setAttribute('aria-label',tr('Exact model images','模型实际输入图片'));
+    dialog.onclose=()=>dialog.remove();
+    dialog.showModal();show(offset);
+  }
+
+
   function panel(name){
     const cell=tag($('screen'),'div','cell'), line=tag(cell,'div','headline');
     tag(line,'strong','',name);
@@ -70,16 +187,16 @@
   }
   function ramp(m){
     const stops=[[32,36,42],[32,85,95],[61,187,176],[175,239,224]];
-    const v=Math.min(3,m*3/8),a=Math.min(2,Math.floor(v));
+    const v=Math.min(3,m*3/10),a=Math.min(2,Math.floor(v));
     return 'rgb('+stops[a].map((x,i)=>Math.round(x+(stops[a+1][i]-x)*(v-a))).join(',')+')';
   }
   function vectors(g,points,mini=false){
     g.clearRect(0,0,640,540);
     points.forEach(([u,v],i)=>{
       const dx=u/1000,dy=v/1000,m=Math.hypot(dx,dy),x=i%4*160,y=Math.floor(i/4)*90;
-      const ink=m>4.25?'#061e21':white;
+      const ink=m>5.5?'#061e21':white;
       g.fillStyle=ramp(m);g.fillRect(x+2,y+2,156,86);
-      const a=x+(mini?80:44),b=y+45,h=a+dx*5,k=b+dy*5;
+      const a=x+(mini?80:44),b=y+45,h=a+dx*3.5,k=b+dy*3.5;
       dot(g,a,b,mini?6:3,ink);
       line(g,a,b,h,k,ink,mini?6:3);
       if(m>.45)for(const sign of [-1,1]){
@@ -99,8 +216,8 @@
     const label=fixed?tr('Press ','第 ')+(i+1)+tr('',' 次'):tr('Marker displacement','标记点位移');
     const p=panel(label),g=canvas(p.plane,640,540,label);
     const legend=tag(p.cell,'div','legend');
-    tag(legend,'span','', '0');tag(legend,'i','scale');tag(legend,'span','','8 px');
-    tag(legend,'span','',tr('Magnitude / dx / dy','模长 / dx / dy'));
+    tag(legend,'span','', '0');tag(legend,'i','scale');tag(legend,'span','','10 px');
+    tag(legend,'span','',tr('Length / dx / dy · arrows ×3.5','模长 / dx / dy · 箭头 ×3.5'));
     if(fixed){
       p.value.textContent=tr('Hold median','保持期中位数');
       vectors(g,rows[i].static);
@@ -121,7 +238,7 @@
         const x=j===0?70:Math.round(X((r.ms[j-1]+r.ms[j])/2));
         const to=j===r.ms.length-1?772:Math.round(X((r.ms[j]+r.ms[j+1])/2));
         r.d[j].forEach((vec,i)=>{
-          const v=vec[k],mix=Math.min(1,Math.abs(v)/8000);
+          const v=vec[k],mix=Math.min(1,Math.abs(v)/10000);
           b.fillStyle='rgb('+(v>0?[255,150,76]:[79,181,255]).map(a=>Math.round(33+(a-33)*mix)).join(',')+')';
           b.fillRect(x,y+i*9,to-x,i%4===3?7:9);
         });
@@ -130,8 +247,8 @@
     }
     for(let i=-6;i<=6;i+=2)text(b,i,X(i*1000),500,22);
     const legend=tag(p.cell,'div','legend');
-    tag(legend,'span','','−8 px').style.color='#4fb5ff';tag(legend,'span','','0');
-    tag(legend,'span','', '+8 px').style.color='#ff964c';
+    tag(legend,'span','','−10 px').style.color='#4fb5ff';tag(legend,'span','','0');
+    tag(legend,'span','', '+10 px').style.color='#ff964c';
     plots.push(()=>{
       g.drawImage(base,0,0);
       if(!grid)line(g,X(r.ms[frame]),14,X(r.ms[frame]),482,white,3);
@@ -186,7 +303,7 @@
       const pending=new Promise((resolve,reject)=>{
         im.onload=()=>resolve(im);
         im.onerror=()=>{if(cache.get(key)===pending)cache.delete(key);reject(new Error(key))};
-        im.src='model/'+(full?'frames':'preview')+'/'+key+'.webp';
+        im.src=base+(full?'frames':'preview')+'/'+key+'.webp';
       });
       cache.set(key,pending);
       if(cache.size>(full?3:8))cache.delete(cache.keys().next().value);
@@ -235,12 +352,12 @@
   }
   // Warm the reference and first visible instant when the model explorer loads.
   const ref=new Image();
-  ref.fetchPriority='low';ref.src='model/reference.webp';
+  ref.fetchPriority='low';ref.src=base+'reference.webp';
   tile(frame,false,'low').catch(()=>{});
   tile(0,false,'low').catch(()=>{});
   function reference(){
     const label=tr('Resting reference','静止参考帧'),p=panel(label);
-    const im=tag(p.plane,'img');im.alt=label;im.src='model/reference.webp';im.width=640;im.height=480;
+    const im=tag(p.plane,'img');im.alt=label;im.src=base+'reference.webp';im.width=640;im.height=480;
   }
   function camera(){
     const label=tr('Sensor camera','触觉相机'),p=panel(label),g=canvas(p.plane,640,480,label);
@@ -332,7 +449,7 @@
     jump.title=tr('Jump to the start of the hold','跳到保持起点');
   }
   function render(){
-    stop();plots=[];
+    stop();plots=[];choose();
     const screen=$('screen'),tabs=$('tabs'),rounds=$('rounds'),formats=$('formats');
     const focused=document.activeElement;
     const saved=[tabs,rounds,formats,$('transport')].map(el=>[el,[...el.querySelectorAll('button,select,input')].indexOf(focused)]);
@@ -352,7 +469,7 @@
       rows.forEach((_,i)=>button(rounds,String(i+1),()=>{
         const t=r.ms[frame];round=i;r=rows[i];frame=closest(t);render();
       },round===i));
-      [tr('Replay','回放'),tr('Images','图片')].forEach((s,i)=>button(formats,s,()=>{
+      [tr('Replay','回放'),tr('Sheets','拼图')].forEach((s,i)=>button(formats,s,()=>{
         if(!grid&&i===1)page=Math.min(3,Math.floor((r.ms[frame]+6500)/3375));
         grid=i===1;render();
       },Number(grid)===i));
@@ -371,6 +488,7 @@
       }
     }
     transport();paint();
+    host.dispatchEvent(new CustomEvent("viewchange",{detail:{object,mode,round}}));
     const info=tr([
       'Compare the camera view inside the sensor with its resting reference.',
       'Each arrow shows a marker’s median horizontal and vertical shift during the hold. Values are in pixels, with right and down positive.',
@@ -392,4 +510,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(host);
   render();
+  const query=new URLSearchParams(location.search);
+  if(/^R[1-5]$/.test(query.get('view'))){mode=+query.get('view')[1];render()}
+  if(objects.includes(query.get('object')))load(query.get('object'));
 })();

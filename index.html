@@ -572,63 +572,37 @@ nav a{white-space:nowrap}
 @media(max-width:740px){#team .team-history{grid-column:1/-1;padding-top:10px}}
 </style>
 <style>
-/* Touch study 01. The three score panels come from the same nested question bank. */
-#results{--soft:#aaa9ab;--detail:#c5c5c6;--hot:#ff7346;scroll-margin-top:24px}
+#results{--soft:#aaa9ab;--hot:#ff7947;scroll-margin-top:var(--bar)}
 #results .section-in{padding-block:clamp(76px,7vw,142px)}
-#results h2{margin-bottom:.36em;max-width:18em;font-size:clamp(3.0rem,4.8vw,6.0rem)}
-#results:lang(zh-CN) h2{font-size:clamp(2.3rem,4.15vw,5rem)}
-#results .lede{max-width:53em;font-size:clamp(1.05rem,1.32vw,1.42rem)}
-#results .rx-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:clamp(32px,3.8vw,64px) 0 20px}
-.rx-switch{display:flex;align-items:center;border-radius:40px;padding:4px;gap:2px;background:#19191a;border:1px solid #303031}
-.rx-switch button{border-radius:40px;padding:9px 18px;color:#bcbcbf;font-size:.94rem;font-weight:700;transition:color .18s,background .18s}
-.rx-switch button[aria-pressed=true]{background:#fafafa;color:#111}
-.rx-switch button:hover:not([aria-pressed=true]){color:#fff;background:#242424}
-.rx-legend{display:flex;gap:22px;align-items:center;font:400 .80rem var(--mono);color:var(--detail)}
-.rx-legend span{display:flex;align-items:center;gap:8px}
-.rx-legend span:before{content:"";display:block;background:var(--hot);width:9px;height:9px;border-radius:2px}
-.rx-legend span+span:before{width:2px;height:14px;background:#edece9;border-radius:0}
-.rx-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #363636;margin:0}
-.rx-item{padding:clamp(22px,2.1vw,40px) clamp(20px,2.7vw,54px);min-width:0;position:relative}
-.rx-item+.rx-item{border-left:1px solid #303030}
-.rx-item:first-child{padding-left:0}.rx-item:last-child{padding-right:0}
-.rx-item h3{font-size:clamp(1.18rem,1.5vw,1.75rem);letter-spacing:-.025em;display:flex;align-items:center;gap:10px}
-.rx-item h3 i{font-style:normal;font:400 .8rem var(--mono);color:var(--hot)}
-.rx-meter{display:flex;align-items:baseline;gap:14px;justify-content:space-between;margin:15px 0 12px}
-.rx-meter strong{font-size:clamp(2.7rem,4vw,5rem);line-height:1.1;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
-.rx-meter strong em{font-size:.52em;font-style:normal;letter-spacing:-.025em;padding-left:.08em}
-.rx-meter small,.rx-ticks,.rx-human{font:400 .84rem var(--mono);color:#bdbdc0}
-.rx-bar{display:block;position:relative;background:#29292c;height:8px;border-radius:10px}
-.rx-bar:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:10px;background:var(--hot)}
-.rx-bar:after{content:"";position:absolute;left:var(--c);top:-4px;height:16px;width:2px;background:#fff;box-shadow:0 0 1px #000}
-.rx-ticks,.rx-human{display:flex;align-items:center;justify-content:space-between;gap:9px}
-.rx-ticks{margin-top:12px;color:#aaa9ad;font-size:.78rem}
-.rx-human{margin-top:22px;padding-top:15px;border-top:1px dashed #353536;font-family:var(--sans);font-size:.94rem}
-.rx-human b{font-size:.9rem;font-weight:400;color:#e0dfdf}
-.rx-note{margin:15px 0 0;max-width:83em;color:var(--soft);font-size:.96rem;line-height:1.65}
-#results .rx-method{margin-top:clamp(46px,5vw,96px);display:grid;grid-template-columns:1fr 1.33fr;gap:7%;align-items:center}
-.rx-method h3{font-size:clamp(1.85rem,2.8vw,3.45rem);letter-spacing:-.05em;line-height:1.14;margin:18px 0}
-.rx-method:lang(zh-CN) h3{line-height:1.33;letter-spacing:-.03em}
-.rx-method p{color:#b3b3b5;font-size:clamp(1rem,1.16vw,1.3rem);line-height:1.6}
-.rx-plot{background:linear-gradient(145deg,#161616,#111);padding:26px 30px;border-radius:17px;border:1px solid #282828}
-.rx-plot-title,.rx-plot-end{font-size:.9rem;color:#d0d0d1;display:flex;justify-content:space-between;align-items:center}
-.rx-plot-title b{font:400 .8rem var(--mono);color:var(--soft)}
-.rx-plot svg{display:block;width:100%;height:auto;margin:10px auto;overflow:visible}
-.rx-keys{display:grid;grid-template-columns:auto 1fr auto;column-gap:11px;row-gap:9px;align-items:center;font-size:.94rem;color:#d6d6d6}
-.rx-keys i{width:16px;height:3px;background:var(--tone);border-radius:.5px}
-.rx-keys b{font:400 .95rem var(--mono);color:#fff}
-.rx-more{margin-top:40px;border-block:1px solid #303030}
-.rx-more summary{padding:19px 0;list-style:none;font-weight:700;font-size:1.06rem;display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer}
-.rx-more summary::-webkit-details-marker{display:none}
-.rx-more summary:after{content:'+';font-size:1.6em;font-weight:400;color:var(--hot)}
-.rx-more[open] summary:after{content:'−'}
-.rx-more p{max-width:78em;color:#b9b9bb;margin-bottom:18px;line-height:1.7}
+#results h2{margin-bottom:.36em;max-width:20em;font-size:clamp(2.1rem,4.6vw,5.5rem);line-height:1.12}
+#results .lede{max-width:57em;font-size:clamp(1.05rem,1.32vw,1.42rem)}
+#results table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:28px 0 18px;line-height:1.35}
+#results th,#results td{border-bottom:1px solid #333;text-align:right;vertical-align:middle;padding:17px 12px;font-size:clamp(.9rem,1.3vw,1.34rem)}
+#results th:first-child{text-align:left}
+#results th[scope=row] b{font:400 .92em var(--mono);min-width:3em;display:inline-block;color:var(--soft)}
+#results thead th,#results small,#results .rx-desc{color:#bcbcbf;font-weight:400}
+#results small{display:inline-block;width:4.6em;font:400 .78em var(--mono)}
+#results .rx-primary{background:#ff622f0e}
+#results .rx-primary th b,#results .rx-primary td:nth-child(2){color:var(--hot)}
+#results .rx-desc{font-size:1rem;max-width:87ch;line-height:1.6;margin:9px 0}
+#model-inputs .rx-foot{margin-top:15px}
+#results .rx-control{color:#bcbcbf}
+#results td:nth-child(2){font-weight:700}
+@media(max-width:740px){
+ #results th,#results td{font-size:clamp(.75rem,3.4vw,.92rem);padding:12px 4px}
+ #results table{table-layout:fixed}
+ #results th:first-child{width:36%;overflow-wrap:anywhere}
+ #results small,#results th[scope=row] b{display:block;width:auto}
+ #results small{font-size:.73rem;margin-top:2px}
+ #results .rx-desc{font-size:.85rem}
+ #model-inputs .rx-foot,#results .rx-foot{gap:16px}
+ #model-inputs .rx-foot a,#results .rx-foot a{font-size:.85rem}
+}
+
 .rx-foot{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-top:28px}
 .rx-foot a{font-weight:700;border-bottom:1px solid #555;padding-bottom:4px;font-size:.98rem}
 .rx-foot a:hover{border-color:var(--hot)}
 .rx-foot a:after{content:' ↗';color:var(--hot);margin-left:4px}
-@media(max-width:920px){#results .rx-method{grid-template-columns:1fr;gap:22px}.rx-meter{gap:8px}.rx-meter strong{font-size:clamp(2.1rem,4vw,3.5rem)}.rx-meter small{font-size:.77rem}.rx-item{padding-inline:18px}.rx-plot{max-width:680px;width:100%}}
-@media(max-width:730px){#results h2{font-size:clamp(2.35rem,9vw,3rem)}#results:lang(zh-CN) h2{font-size:clamp(2rem,7.9vw,2.8rem)}.rx-rows{display:block}.rx-item,.rx-item:first-child,.rx-item:last-child{padding:21px 0 17px}.rx-item+.rx-item{border:0;border-top:1px solid #303030}.rx-item h3{font-size:1.06rem}.rx-meter{position:absolute;top:15px;right:0;margin:0;align-items:baseline;gap:8px}.rx-meter strong{font-size:1.7rem}.rx-meter small{font-size:.72rem}.rx-bar{margin-top:20px;height:6px}.rx-bar:after{height:14px}.rx-ticks{margin-top:9px}.rx-human{margin-top:9px;padding:0;border:0;font-size:.87rem}.rx-switch{width:100%;gap:0}.rx-switch button{flex:1;padding:10px 2px;white-space:nowrap;font-size:.8rem}.rx-plot{padding:18px 15px}.rx-keys{font-size:.85rem}.rx-keys b{font-size:.79rem}.rx-note{font-size:.9rem}.rx-plot-title,.rx-plot-title b{font-size:.77rem}.rx-item h3 i{font-size:.67rem}.rx-item h3{gap:7px}.rx-foot{gap:17px}.rx-foot a{font-size:.9rem}}
-@media(max-width:390px){.rx-item h3 i{display:none}.rx-meter small{font-size:.68rem}.rx-meter strong{font-size:1.48rem}.rx-item h3{font-size:1rem}.rx-meter{top:19px}.rx-switch button{font-size:.735rem}.rx-plot-title b{display:none}}
 </style>
 <style>
 #film{background:#030303;scroll-margin-top:var(--bar)}
@@ -718,7 +692,7 @@ nav a{white-space:nowrap}
  #experiments .kicker{letter-spacing:.055em}
 }
 </style>
-  <link rel="stylesheet" href="model/viewer.css">
+  <link rel="stylesheet" href="model/viewer.css?v=4">
 
 <style>
 #model-inputs .mi-screen:not([data-mode]){min-height:clamp(300px,31vw,510px);display:grid;grid-template-columns:1fr;place-items:center;background:#101010;color:#bcbcbf}
@@ -812,7 +786,7 @@ nav a{white-space:nowrap}
     <div class="lab-topics">
      <div class="topic selected">
       <button aria-expanded="true" aria-controls="capture-copy"><span data-zh="真机按压">Robot in action</span><i></i></button>
-      <p id="capture-copy" data-zh="我们把物体夹在两层海绵之间。机械臂带着视触觉传感器向下按压，短暂停留后抬起。外部相机记录整个过程，识别时只给模型看传感器内部的图像。">We hide an object between two layers of foam. The robot presses the sensor into the foam, pauses, then lifts it away. An external camera records the demonstration. The model will receive only images from inside the sensor.</p>
+      <p id="capture-copy" data-zh="机器人隔着海绵按压物体，短暂停留后抬起。五种配置使用内部相机图像、标记点位移或力与行程记录。模型看不到外部实拍。">A robot presses an object through foam, pauses and lifts. The five views use the internal camera, marker motion or the force and travel records. The external video is never a model input.</p>
      </div>
      <div class="topic">
       <button aria-expanded="false" aria-controls="sensor-copy"><span data-zh="视触觉传感器">Visuotactile sensor</span><i></i></button>
@@ -835,17 +809,20 @@ nav a{white-space:nowrap}
    <article id="model-experiments" aria-labelledby="model-label">
     <div class="kicker" id="model-label" data-zh="01　模型实验">01　Model experiments</div>
     <div id="model-inputs" aria-labelledby="mi-title">
-     <h3 id="mi-title" data-zh="同一个物体，五种触觉输入">Five views of the same three presses</h3>
-     <p class="mi-intro" data-zh="五组输入都来自同一物体的三次按压。拖动时间轴，再切换 R1–R5，比较同一时刻模型能看到什么。">All five inputs come from three presses on one object. Scrub to any moment, then switch views to compare what the model can see.</p>
+     <h3 id="mi-title" data-zh="从 14 件物体中认出一件">One object out of fourteen</h3>
+     <p class="mi-intro" data-zh="选择物体，拖动时间轴，切换 R1–R5，了解同一组三次按压在每种配置下如何呈现。切换物体会保留按压轮次与相对时刻。">Pick an object and drag the timeline. Switch R1–R5 to see how each view presents the same three presses. Changing objects keeps the same press and time.</p>
      <div class="mi-tabs"></div>
      <div class="mi-head"><div class="mi-rounds"></div><div class="mi-formats"></div></div>
      <div class="mi-screen"></div>
      <div class="mi-transport"></div>
      <p class="mi-explain" aria-live="polite"></p>
-     <p class="mi-note" data-zh="这里演示五种输入配置。下方报告的是位移图任务的结果，尚未比较五组表现。">The results below cover the displacement-chart tasks. Scores for the five input conditions have yet to be compared.</p>
+     <p class="mi-note" data-zh="回放用于审阅。点击「模型实收图片」查看该配置的实际输入。模型看不到实物照片和正确答案。">The replay is for inspection. Open Model input to see the exact images used in the trial. The model never sees the object photo or its identity.</p>
+     <div class="rx-foot"><a href="#results" data-zh="查看识别结果">Recognition results</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile">GitHub</a></div>
      <noscript>Enable JavaScript to compare the five tactile inputs.</noscript>
     </div>
-    <h2  data-zh="同一份触觉，三种判断。">Three ways to read touch.</h2><div class="experiment-grid"><div class="experiment-copy"><p class="lede" data-zh="14 件实物各连续按压三次。相机记录 24 个标记点的运动。看图 Agent 只能看到位移图和当题给出的选项。">We recorded three consecutive presses on each of 14 objects. The camera tracked 24 markers. A visual agent saw only displacement charts and the options for each question.</p><dl><div><dt  data-zh="01　物品辨认">01　Name the object</dt><dd  data-zh="看同一物品的三次按压，从两个名称中选出一个。">Three presses on the same object. Which of two names fits?</dd></div><div><dt  data-zh="02　参考匹配">02　Match a reference</dt><dd  data-zh="A 和 B 各给一次首轮按压。另一次按压 X 来自哪件物品？">A and B are first presses. Which object produced the new press X?</dd></div><div><dt  data-zh="03　匿名分组">03　Recover two groups</dt><dd  data-zh="把打乱的六次按压分成两组三次。两组都正确才得分。">Split six shuffled presses into two sets of three. Both sets must be correct.</dd></div></dl></div>    <figure>
+    <h2 data-zh="模型如何作答与计分">How we score recognition</h2>
+    <div class="experiment-grid"><div class="experiment-copy"><p class="lede" data-zh="每题启动一个全新会话。模型从同一份 A–N 候选名单中选出一个物体，选项顺序随机打乱。首选即本题答案。">Each trial starts a fresh agent. It sees the same 14 candidate names, A–N, in shuffled order. The first choice is its answer.</p><dl><div><dt data-zh="输入">Input</dt><dd data-zh="每种配置使用同一摆放下的三次按压。主配置 R3 展示 24 个标记点的时空位移。另设只给候选名单的纯语言对照。">Each view uses three presses at one placement. R3, the primary view, shows the motion of 24 markers. A separate control gets only the candidate list.</dd></div><div><dt data-zh="作答">Response</dt><dd data-zh="按可能性列出三个不同编号，分配合计 100% 的整数权重。权重只表示这三项间的相对信心。">Rank three distinct IDs and assign integer weights totaling 100%. The weights express confidence within those three choices.</dd></div><div><dt data-zh="评分">Score</dt><dd data-zh="Top-1 统计首选命中率。Top-2 和 Top-3 分别统计前两项和前三项中包含答案的比例。无效作答计错。">Top-1 counts correct first choices. Top-2 and Top-3 also credit answers ranked second and third. Invalid responses count as misses.</dd></div></dl></div>
+    <figure>
      <img src="media/layers.svg" width="580" height="430" style="height:auto" alt="Exploded view of a gear between two foam layers" loading="lazy">
      <figcaption data-zh="海绵夹层示意。图中的齿轮不在本次 14 件实物中。">Foam layers, illustrated. The gear was not one of the 14 test objects.</figcaption>
     </figure>
@@ -910,7 +887,7 @@ nav a{white-space:nowrap}
       <small class="study-note" data-zh="试卷示例，非受试者数据">Example from the test sheet. No participant data.</small>
      </div>
     </div>
-    <p class="study-note" data-zh="人工实验从 14 件实物中选出前三项，模型辨认题只提供两个名称。两种任务的正确率不能直接比较。">People rank three of 14 objects by touch. The model chooses between two names from displacement charts. Accuracy on these tasks is not directly comparable.</p>
+    <p class="study-note" data-zh="人和模型使用同一份 A–N 候选名单。人手主动探索海绵，模型读取机器人采集的固定记录。">The human and model share the A–N vocabulary. The person explored the foam by hand. The model received a fixed recording.</p>
      </details>
     </div>
     <section id="human-results" aria-labelledby="human-score-title">
@@ -920,19 +897,16 @@ nav a{white-space:nowrap}
       <thead><tr><th scope="col" data-zh="指标">Metric</th><th scope="col" data-zh="命中数 / 总题数">Hits / trials</th><th scope="col" data-zh="正确率">Accuracy</th></tr></thead>
       <tbody>
        <tr><th scope="row" data-zh="Top-1 首选">Top-1</th><td>8 / 14</td><td>57.14%</td></tr>
+       <tr><th scope="row" data-zh="Top-2 前两项">Top-2</th><td>10 / 14</td><td>71.43%</td></tr>
        <tr><th scope="row" data-zh="Top-3 前三项">Top-3</th><td>10 / 14</td><td>71.43%</td></tr>
-       <tr><th scope="row" data-zh="期望正确率">Expected accuracy</th><td>6.70 / 14</td><td>47.86%</td></tr>
       </tbody>
      </table>
-     <p class="study-note" data-zh="首选答对 8 题，另有 2 题的正确物品排在第二位。按每题分配给正确物品的概率计分，期望命中 6.70 题，平均正确率为 47.86%。">The first choice was correct on eight trials and the second choice on two more. The probabilities assigned to the correct objects sum to 6.70 expected hits, averaging 47.86% across the 14 trials.</p>
-     <p class="study-note" data-zh="全部 14 题均计入。未列出的选项按 0% 计，重复选项合并概率，命中只计一次。本表仅反映这名受试者的表现，与下方模型看图任务的正确率不能直接比较。">All 14 trials count. Unlisted objects receive 0%. Repeated entries share a single hit and their probabilities are added. This individual result is not directly comparable with the chart-based model tasks below.</p>
+     <p class="study-note" data-zh="8 题首选正确，另有 2 题第二位正确。结果来自 1 名受试者，接触方式和模型不同。按原记录合并重复项、未列项计零，正确物体获得的平均权重为 47.86%。">Eight correct first choices and two more second choices. This is a single participant with a different contact protocol. The published mean weight on the answer was 47.86%, counting unlisted objects as zero and combining duplicate entries.</p>
     </section>
    </article>
   </div>
  </section>
- <section id="results" class="section"><div class="section-in"><div class="kicker" data-zh="实验结果　/　GPT-6 Codex">Results　/　GPT-6 Codex</div><h2  data-zh="触感容易匹配，物品较难命名。">Easier to match than to name.</h2><p class="lede" data-zh="14 件实物共留下 42 条按压记录。人机共测的三类题中，Agent 的匹配和分组各答对 5/6 题，辨认物品名答对 1/6 题。">The visual agent saw 42 presses from 14 objects. In the shared test, it matched five of six presses and solved five of six groupings. It named one object correctly in six attempts.</p><a class="human-link" href="#human-results" data-zh="查看人工触觉辨认结果 ↑">View human touch results ↑</a><div class="rx-toolbar"><div class="rx-switch" role="group" aria-label="Question set / 题目范围"><button type="button" data-set="shared" aria-controls="rx-shared" aria-pressed="true" data-zh="人机共测 · 18">Shared · 18</button><button type="button" data-set="priority" aria-controls="rx-priority" aria-pressed="false" data-zh="分层选题 · 54">Balanced · 54</button><button type="button" data-set="all" aria-controls="rx-all" aria-pressed="false" data-zh="全部题目 · 637">All · 637</button></div><div class="rx-legend"><span  data-zh="看图 Agent">Visual agent</span><span  data-zh="随机基准">Chance</span></div></div><div aria-live="polite"><div id="rx-shared" class="rx-detail"><div class="rx-rows"><div class="rx-item"><h3><i>01</i><span  data-zh="物品辨认">Naming</span></h3><div class="rx-meter"><strong>16.7<em>%</em></strong><small>1 / 6</small></div><div class="rx-bar" style="--v:16.67%;--c:50%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>50%</span></div><div class="rx-human"><span  data-zh="人工">Human</span><b  data-zh="待采集">Pending</b></div></div><div class="rx-item"><h3><i>02</i><span  data-zh="参考匹配">Matching</span></h3><div class="rx-meter"><strong>83.3<em>%</em></strong><small>5 / 6</small></div><div class="rx-bar" style="--v:83.33%;--c:50%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>50%</span></div><div class="rx-human"><span  data-zh="人工">Human</span><b  data-zh="待采集">Pending</b></div></div><div class="rx-item"><h3><i>03</i><span  data-zh="匿名分组">Grouping</span></h3><div class="rx-meter"><strong>83.3<em>%</em></strong><small>5 / 6</small></div><div class="rx-bar" style="--v:83.33%;--c:10%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>10%</span></div><div class="rx-human"><span  data-zh="人工">Human</span><b  data-zh="待采集">Pending</b></div></div></div><p class="rx-note" data-zh="三份试卷，每份六题。人与 Agent 看相同的位移图。人工尚未完成测试，待采集栏不计入成绩。">Three forms, six questions each. Humans and the agent get the same charts. Human results are pending.</p></div><div id="rx-priority" class="rx-detail" hidden><div class="rx-rows"><div class="rx-item"><h3><i>01</i><span  data-zh="物品辨认">Naming</span></h3><div class="rx-meter"><strong>38.9<em>%</em></strong><small>7 / 18</small></div><div class="rx-bar" style="--v:38.89%;--c:50%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>50%</span></div></div><div class="rx-item"><h3><i>02</i><span  data-zh="参考匹配">Matching</span></h3><div class="rx-meter"><strong>88.9<em>%</em></strong><small>16 / 18</small></div><div class="rx-bar" style="--v:88.89%;--c:50%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>50%</span></div></div><div class="rx-item"><h3><i>03</i><span  data-zh="匿名分组">Grouping</span></h3><div class="rx-meter"><strong>94.4<em>%</em></strong><small>17 / 18</small></div><div class="rx-bar" style="--v:94.44%;--c:10%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>10%</span></div></div></div><p class="rx-note" data-zh="含 18 道共测题。按首轮位移差分为近、中、远三档，每类任务在每档各取六题。扩展题与共测题共用会话，可能受重复图像影响。">Includes the shared 18. Each task has six low-, six medium- and six high-distance pairs, based on first-press displacement. Sessions continue from the shared set, so some images recur.</p></div><div id="rx-all" class="rx-detail" hidden><div class="rx-rows"><div class="rx-item"><h3><i>01</i><span  data-zh="物品辨认">Naming</span></h3><div class="rx-meter"><strong>81.3<em>%</em></strong><small>148 / 182</small></div><div class="rx-bar" style="--v:81.32%;--c:50%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>50%</span></div></div><div class="rx-item"><h3><i>02</i><span  data-zh="参考匹配">Matching</span></h3><div class="rx-meter"><strong>99.5<em>%</em></strong><small>362 / 364</small></div><div class="rx-bar" style="--v:99.45%;--c:50%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>50%</span></div></div><div class="rx-item"><h3><i>03</i><span  data-zh="匿名分组">Grouping</span></h3><div class="rx-meter"><strong>98.9<em>%</em></strong><small>90 / 91</small></div><div class="rx-bar" style="--v:98.90%;--c:10%"></div><div class="rx-ticks"><span  data-zh="随机基准">Chance</span><span>10%</span></div></div></div><p class="rx-note" data-zh="仅作探索。91 对物品反复使用同一批按压。按会话统计，同一张命名图第一次出现时答对 22/42 题，再次出现时答对 126/140 题。更换候选后，选项的交集可能暴露答案。">Exploratory only. The same 42 presses recur across 91 pairs. Naming was 22/42 on the first presentation of each chart per session, and 126/140 thereafter. Repeated charts with different options can reveal the common name.</p></div></div><div class="rx-method"><div><div class="kicker" data-zh="数值算法对照">Numerical control</div><h3  data-zh="从 14 件实物中找回原物，28 次中答对 25 次。">25 of 28 presses matched across 14 objects.</h3><p  data-zh="另一组算法直接比较位移数值。每件用首轮作参考，后两轮分别独立匹配。曲线穷举各规模下所有包含目标的候选集合，图下数字为 14 选 1 的成绩。">A separate algorithm compared displacement values directly. It used one first press per object as a reference, then matched the next two independently. The plot averages all possible sets of candidates. Counts below it refer to the 14-way task.</p></div><div class="rx-plot"><div class="rx-plot-title"><span  data-zh="匹配正确率">Match accuracy</span><b  data-zh="2 至 14 个候选">2–14 candidates</b></div><svg viewBox="0 0 484 226" role="img" aria-label="Accuracy by gallery size / 不同候选数量下的正确率"><path d="M50 13.0H461" stroke="#363636" stroke-width="1"/><text x="41" y="17.0" text-anchor="end" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">100%</text><path d="M50 50.99999999999999H461" stroke="#363636" stroke-width="1"/><text x="41" y="54.99999999999999" text-anchor="end" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">90%</text><path d="M50 88.99999999999999H461" stroke="#363636" stroke-width="1"/><text x="41" y="92.99999999999999" text-anchor="end" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">80%</text><path d="M50 127.00000000000001H461" stroke="#363636" stroke-width="1"/><text x="41" y="131.0" text-anchor="end" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">70%</text><path d="M50 165.0H461" stroke="#363636" stroke-width="1"/><text x="41" y="169.0" text-anchor="end" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">60%</text><path d="M50 203.0H461" stroke="#363636" stroke-width="1"/><text x="41" y="207.0" text-anchor="end" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">50%</text><text x="50.0" y="223" text-anchor="middle" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">2</text><text x="118.5" y="223" text-anchor="middle" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">4</text><text x="187.0" y="223" text-anchor="middle" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">6</text><text x="255.5" y="223" text-anchor="middle" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">8</text><text x="324.0" y="223" text-anchor="middle" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">10</text><text x="392.5" y="223" text-anchor="middle" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">12</text><text x="461.0" y="223" text-anchor="middle" fill="#bababa" stroke="none" font-size="13" font-family="var(--mono)">14</text><polyline points="50.00,39.10 84.25,42.23 118.50,43.27 152.75,44.32 187.00,45.36 221.25,46.41 255.50,47.45 289.75,48.49 324.00,49.54 358.25,50.58 392.50,51.63 426.75,52.67 461.00,53.71" fill="none" stroke="#ff7346" stroke-width="3" stroke-dasharray="none"/><circle cx="50.00" cy="39.10" r="3.1" fill="#ff7346" stroke="#111" stroke-width="1"/><circle cx="118.50" cy="43.27" r="3.1" fill="#ff7346" stroke="#111" stroke-width="1"/><circle cx="187.00" cy="45.36" r="3.1" fill="#ff7346" stroke="#111" stroke-width="1"/><circle cx="255.50" cy="47.45" r="3.1" fill="#ff7346" stroke="#111" stroke-width="1"/><circle cx="324.00" cy="49.54" r="3.1" fill="#ff7346" stroke="#111" stroke-width="1"/><circle cx="392.50" cy="51.63" r="3.1" fill="#ff7346" stroke="#111" stroke-width="1"/><circle cx="461.00" cy="53.71" r="3.1" fill="#ff7346" stroke="#111" stroke-width="1"/><polyline points="50.00,44.32 84.25,56.32 118.50,64.68 152.75,72.51 187.00,80.16 221.25,87.64 255.50,94.95 289.75,102.08 324.00,109.04 358.25,115.83 392.50,122.44 426.75,128.88 461.00,135.14" fill="none" stroke="#f5f5f6" stroke-width="3" stroke-dasharray="7 4"/><circle cx="50.00" cy="44.32" r="3.1" fill="#f5f5f6" stroke="#111" stroke-width="1"/><circle cx="118.50" cy="64.68" r="3.1" fill="#f5f5f6" stroke="#111" stroke-width="1"/><circle cx="187.00" cy="80.16" r="3.1" fill="#f5f5f6" stroke="#111" stroke-width="1"/><circle cx="255.50" cy="94.95" r="3.1" fill="#f5f5f6" stroke="#111" stroke-width="1"/><circle cx="324.00" cy="109.04" r="3.1" fill="#f5f5f6" stroke="#111" stroke-width="1"/><circle cx="392.50" cy="122.44" r="3.1" fill="#f5f5f6" stroke="#111" stroke-width="1"/><circle cx="461.00" cy="135.14" r="3.1" fill="#f5f5f6" stroke="#111" stroke-width="1"/><polyline points="50.00,58.93 84.25,75.64 118.50,90.40 152.75,103.35 187.00,114.64 221.25,124.42 255.50,132.82 289.75,139.98 324.00,146.06 358.25,151.18 392.50,155.50 426.75,159.15 461.00,162.29" fill="none" stroke="#7ec8d4" stroke-width="3" stroke-dasharray="2 4"/><circle cx="50.00" cy="58.93" r="3.1" fill="#7ec8d4" stroke="#111" stroke-width="1"/><circle cx="118.50" cy="90.40" r="3.1" fill="#7ec8d4" stroke="#111" stroke-width="1"/><circle cx="187.00" cy="114.64" r="3.1" fill="#7ec8d4" stroke="#111" stroke-width="1"/><circle cx="255.50" cy="132.82" r="3.1" fill="#7ec8d4" stroke="#111" stroke-width="1"/><circle cx="324.00" cy="146.06" r="3.1" fill="#7ec8d4" stroke="#111" stroke-width="1"/><circle cx="392.50" cy="155.50" r="3.1" fill="#7ec8d4" stroke="#111" stroke-width="1"/><circle cx="461.00" cy="162.29" r="3.1" fill="#7ec8d4" stroke="#111" stroke-width="1"/></svg><div class="rx-keys"><i style="--tone:#ff7346"></i><span  data-zh="完整位移场">Full displacement field</span><b>25/28 · 89.3%</b><i style="--tone:#f5f5f6"></i><span  data-zh="单个时间窗">One 0.1 s window</span><b>19/28 · 67.9%</b><i style="--tone:#7ec8d4"></i><span  data-zh="整体强度曲线">Magnitude over time</span><b>17/28 · 60.7%</b></div></div></div><details class="rx-more"><summary><span  data-zh="模型、实验方法与适用范围">Model, methods and limitations</span></summary><p  data-zh="模型与输入　三个 Codex Agent 会话均继承默认 GPT-6 模型，启动时未另外指定模型或推理档位。记录未返回具体模型 ID、快照编号和实际推理档位。高、中、低仅表示作答信心。每幅图含四个时刻的位移箭头和覆盖 16.6 秒的水平、垂直位移色图。模型接收题面和候选项，未做任务微调，未提供原始位移数组或正误反馈。">Model and inputs. Three Codex sessions inherited the default GPT-6 model. No model or reasoning-effort override was set. The exact model ID, snapshot and reasoning effort were not returned. Answer confidence was self-reported. Each chart combined four vector snapshots with two displacement heatmaps spanning 16.6 seconds. The model saw the question and candidate options. The model received no task-specific training, raw coordinates or answer feedback.</p><p  data-zh="算法与计分　每轮以首帧为参考跟踪 24 个标记点，每 0.1 秒取一次位移中位数。匹配选均方根误差最小的参考，分组将每组三条记录之间的两两距离加总，再寻找总和最小的分法。">Numerical control. We tracked 24 markers relative to the first frame and took median displacements in 0.1 s windows. Matching selected the reference with the smallest root-mean-square error. Grouping minimized total within-group pairwise distance, with three presses per group.</p><p  data-zh="每件物品只有一次装夹。结果反映原装夹条件下多次按压的可辨识性。重新摆放、更换传感器或识别新物品仍需另测。">Each object was mounted only once. The results measure repeatability across presses in that setup. A new placement, a different sensor or a new object would require a separate test.</p><p  data-zh="18 道共测题包含在 54 道分层选题中，54 道又包含在完整题库中。三个模型会话独立作答，没有答案反馈。共测阶段同一会话中没有重复物品对，后续扩展题会复用图像。">The 18 shared questions are a subset of the 54 balanced questions, which are part of the 637-question bank. Three model sessions answered without feedback. An object pair was never repeated within a session during the shared test. Later questions reused images within sessions.</p><p  data-zh="单窗取开始下移后的 7.9 至 8.0 秒。整体强度曲线每窗只保留一个位移均方根。将全部 42 次按压混排，并告知每组三次时，完整位移场找回 14/14 个完整组，单窗找回 12 组，强度曲线找回 6 组。">The single window spans 7.9 to 8.0 seconds after descent begins. Magnitude retains one root-mean-square displacement per time window. With all 42 presses shuffled, the full field recovered 14 of 14 exact triples, the single window 12 and magnitude 6. Group size was known in advance.</p></details><div class="rx-foot"><a href="touch-study.pdf" data-zh="实验总报告 · PDF">Study report · 中文 PDF</a><a href="https://huggingface.co/datasets/wzlllong/active-tactile-3cycles" data-zh="原始数据">Source data</a></div></div></section><script>
-    (()=>{const b=document.querySelectorAll('#results [data-set]');for(const v of b)v.addEventListener('click',()=>{for(const t of b){t.setAttribute('aria-pressed',String(t===v));document.getElementById('rx-'+t.dataset.set).hidden=t!==v}})})();
-    </script>
+ <section id="results" class="section"><div class="section-in"><div class="kicker" data-zh="模型结果　/　14 件物体">Model results　/　14 objects</div><h2 data-zh="A–N 物体识别">A–N recognition</h2><p class="lede" data-zh="评测进行中。">Evaluation in progress.</p><div class="rx-foot"><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile">GitHub</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/results" data-zh="逐题结果">Trial records</a></div></div></section>
  <section class="section" id="team" aria-labelledby="team-title">
   <div class="section-in">
    <div class="kicker" data-zh="项目团队">People</div>
@@ -1426,7 +1400,8 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
    screen.textContent=document.documentElement.lang==='zh-CN'?'正在加载按压数据…':'Loading press data…';
    try{
      if(!window.twmPresses)await script('model/presses.js');
-     await script('model/viewer.js?v=2');
+     await script('model/catalog.js');
+     await script('model/viewer.js?v=4');
    }catch{
      const retry=document.createElement('button');
      retry.textContent=document.documentElement.lang==='zh-CN'?'重新加载按压数据':'Retry loading press data';
