@@ -660,11 +660,10 @@ nav a{white-space:nowrap}
 .study-jump a:hover,.study-docs a:hover{color:var(--orange)}
 #experiments h2{font-size:clamp(2.45rem,4.55vw,5.6rem);margin-bottom:.55em}
 #experiments h2:lang(zh-CN){letter-spacing:-.04em;font-size:clamp(2rem,4vw,5rem)}
-#human-experiments{border-top:1px solid var(--line);margin-top:clamp(52px,6vw,110px);padding-top:clamp(40px,5vw,86px)}
-#human-experiments .experiment-grid{grid-template-columns:1fr 1.22fr;gap:6%}
+#human-experiments{border-top:1px solid var(--line);margin-top:clamp(52px,6vw,110px);padding-top:32px}
+.human-film{width:min(100%,1248px,max(560px,calc((var(--vh) - var(--bar) - 172px) * 16 / 9)));margin:28px auto 0}
 #human-experiments video{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#111}
-#human-experiments figcaption{text-align:left;max-width:none;margin-top:12px}
-.study-docs{margin-top:12px;gap:4px 24px;font-size:.96rem}
+.study-docs{justify-content:center;margin-top:12px;gap:4px 24px;font-size:.96rem}
 .study-answer{display:grid;grid-template-columns:1fr 1.22fr;gap:6%;align-items:center;border-block:1px solid var(--line);padding-block:30px;margin:32px 0}
 .study-answer h3,#human-experiments summary{font-size:clamp(1.15rem,1.6vw,1.65rem);letter-spacing:-.02em}
 .study-answer p,.study-note{color:#b9b9bb;margin-top:8px}
@@ -681,10 +680,7 @@ nav a{white-space:nowrap}
 .study-items li{font-size:.93rem;line-height:1.35}
 @media(max-width:1050px){.study-items{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:900px){
- #human-experiments .experiment-grid,.study-answer{grid-template-columns:1fr;gap:26px}
- #human-experiments .experiment-grid>div:first-child{display:contents}
- #human-experiments .experiment-grid dl{order:1;margin-top:0}
- #human-experiments figure{max-width:none;width:100%;margin:0}
+ .study-answer{grid-template-columns:1fr;gap:26px}
  .study-jump{gap:4px 18px;font-size:.92rem}
 }
 @media(max-width:600px){
@@ -814,25 +810,11 @@ nav a{white-space:nowrap}
    </article>
    <article id="human-experiments" aria-labelledby="human-label">
     <div class="kicker" id="human-label" data-zh="02　人工实验">02　Human experiments</div>
-    <h2 data-zh="隔着海绵，十秒能摸出什么？">What can you feel in ten seconds?</h2>
-    <div class="experiment-grid">
-     <div>
-      <p class="lede" data-zh="受试者看不到海绵和藏在里面的物品，只能靠按压时感受到的软硬、形变和阻力，从 14 件候选物中判断摸到的是哪一件。">A screen hides the foam and the object inside it. Participants use firmness, deformation and resistance to identify one of 14 objects by touch.</p>
-      <dl>
-       <div><dt data-zh="熟悉候选物">Learn the candidates</dt><dd data-zh="先查看 A–N 的物品图，戴好耳塞或耳机隔绝声音。用一件测试集以外的物品练习一次，练习不计分。">Participants review objects A–N and wear earplugs or headphones to block sound. They practice once on a different object before scoring begins.</dd></div>
-       <div><dt data-zh="垂直按压，最多 10 秒">Press for up to 10 seconds</dt><dd data-zh="用惯用手的手掌或伸直的手指向下按，次数不限。不能横向摸索、抓捏、掀开海绵或直接接触物品。">Participants press straight down with the palm or extended fingers of their dominant hand. They can repeat the press freely. They cannot slide, grasp, pinch, lift the foam or touch the object directly.</dd></div>
-       <div><dt data-zh="抬手后，选出最可能的三件">Lift the hand and rank three objects</dt><dd data-zh="10 秒只限制触摸时间。抬手后选出三个不同编号，按可能性排序，填写合计为 100% 的整数百分比。14 道题独立作答，提交后不反馈对错。">Only contact is timed. Participants rank three different letters and divide 100% among them in whole numbers. They answer 14 trials independently, without feedback.</dd></div>
-      </dl>
-     </div>
-     <div>
-      <figure>
-       <video id="human-press" aria-labelledby="press-note" src="human/press.mp4" poster="human/press.jpg" width="1248" height="702" playsinline muted controls preload="none"></video>
-       <figcaption id="press-note" data-zh="按压演示片段。受试者将手伸过挡板下方，反复按压上层海绵。">Demonstration excerpt. A participant reaches under the screen and repeatedly presses the top layer of foam.</figcaption>
-      </figure>
-      <div class="study-docs">
-       <a href="human/guide.pdf" target="_blank" rel="noopener" data-zh="受试者说明 PDF">Participant guide PDF</a>
-       <a href="human/test.pdf" target="_blank" rel="noopener" data-zh="图示试卷 PDF">Illustrated test PDF</a>
-      </div>
+    <div class="human-film">
+     <video id="human-press" aria-labelledby="human-label" src="human/press.mp4?v=2" poster="human/press.jpg?v=2" width="1248" height="702" playsinline muted controls preload="metadata"></video>
+     <div class="study-docs">
+      <a href="human/guide.pdf" target="_blank" rel="noopener" data-zh="受试者说明 PDF">Participant guide PDF</a>
+      <a href="human/test.pdf" target="_blank" rel="noopener" data-zh="图示试卷 PDF">Illustrated test PDF</a>
      </div>
     </div>
     <div class="study-answer">
