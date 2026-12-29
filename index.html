@@ -664,7 +664,22 @@ nav a{white-space:nowrap}
 .human-film{width:min(100%,1248px,max(560px,calc((var(--vh) - var(--bar) - 172px) * 16 / 9)));margin:28px auto 0}
 #human-experiments video{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#111}
 .study-docs{justify-content:center;margin-top:12px;gap:4px 24px;font-size:.96rem}
-.study-answer{display:grid;grid-template-columns:1fr 1.22fr;gap:6%;align-items:center;border-block:1px solid var(--line);padding-block:30px;margin:32px 0}
+.study-folds{scroll-margin-top:var(--bar);margin-top:24px;border-bottom:1px solid var(--line)}
+.study-folds details{border-top:1px solid var(--line);padding:12px 0;scroll-margin-top:var(--bar)}
+.study-folds details[open]{padding-bottom:30px}
+.study-folds summary:hover,.study-folds summary:focus-visible{color:var(--orange)}
+.study-folds summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.study-folds .study-note{max-width:78ch;line-height:1.65}
+.study-steps{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,52px)}
+.study-steps h3{font-size:1.15rem;line-height:1.4}
+.study-steps h3 b{margin-right:10px;color:var(--orange);font:400 .95rem var(--mono)}
+.study-gestures{display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin:26px 0 18px;gap:16px;list-style:none}
+.study-gestures img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 86%;border-radius:10px;margin-bottom:9px}
+.study-gestures li{font-size:.96rem}
+.study-gestures b{color:#8be1bf;margin-right:.5em}
+.study-gestures li:nth-child(n+3) b{color:#ff8866}
+@media(max-width:850px){.study-steps{grid-template-columns:1fr}.study-gestures{grid-template-columns:repeat(2,1fr);gap:14px}.study-gestures li{font-size:.87rem}}
+.study-answer{display:grid;grid-template-columns:1fr 1.22fr;gap:6%;align-items:center;border-top:1px solid var(--line);padding-top:26px;margin:30px 0 18px}
 .study-answer h3,#human-experiments summary{font-size:clamp(1.15rem,1.6vw,1.65rem);letter-spacing:-.02em}
 .study-answer p,.study-note{color:#b9b9bb;margin-top:8px}
 .study-bars{display:grid;gap:10px}
@@ -817,19 +832,28 @@ nav a{white-space:nowrap}
       <a href="human/test.pdf" target="_blank" rel="noopener" data-zh="图示试卷 PDF">Illustrated test PDF</a>
      </div>
     </div>
-    <div class="study-answer">
-     <div><h3 data-zh="作答示例与评分">Example response and scoring</h3>
-      <p data-zh="Top-1 统计首选命中的题目比例，Top-3 统计前三项中包含正确物品的题目比例。示例中的百分比只表示三项之间的相对信心。">Top-1 counts the fraction of trials where the first choice is correct. Top-3 counts the fraction where any of the three choices is correct. The example percentages show relative confidence among those choices alone.</p>
-     </div>
-     <div class="study-bars">
-      <div>C<i style="--share:72%"></i>72%</div>
-      <div>A<i style="--share:21%"></i>21%</div>
-      <div>B<i style="--share:7%"></i>7%</div>
-      <small class="study-note" data-zh="试卷示例，非受试者数据">Example from the test sheet. No participant data.</small>
-     </div>
-    </div>
-    <details>
-     <summary><span data-zh="14 件候选物品 · A–N">14 candidate objects · A–N</span></summary>
+    <div class="study-folds">
+     <details id="participant-guide">
+      <summary><span data-zh="受试者说明 · 实验流程与按压动作">Participant guide · Procedure and hand movements</span></summary>
+      <ol class="study-steps">
+       <li><h3><b>01</b><span data-zh="熟悉物品">Get ready</span></h3>
+        <p class="study-note" data-zh="查看 A–N 的 14 件候选物。戴好耳塞或降噪耳机，约定无声的开始和停止信号。用一件测试集之外的物品练习一次，不计分。">Review the 14 objects labeled A–N. Wear earplugs or noise-cancelling headphones and agree on silent start and stop signals. Practice once with a different object. This trial is unscored.</p></li>
+       <li><h3><b>02</b><span data-zh="按压最多 10 秒">Press for up to 10 seconds</span></h3>
+        <p class="study-note" data-zh="物品和接触区域全程遮挡。收到信号后，用惯用手在指定区域垂直按压，次数不限。可以交替使用手掌和伸直的手指，停止信号一到立即抬手。">The object and contact area stay out of sight. At the start signal, press straight down as often as you like with your dominant hand. Switch between palm and fingers. Lift your hand at the stop signal.</p></li>
+       <li><h3><b>03</b><span data-zh="抬手后独立作答">Answer after lifting your hand</span></h3>
+        <p class="study-note" data-zh="10 秒只限制触摸时间。根据软硬、形变和阻力独立判断，不能借助声音或他人提示。每题提交后不能修改，实验中不反馈对错。">The time limit only applies to touch. Judge firmness, deformation and resistance without sound or hints. Once submitted, answers are final. No feedback is given during the test.</p></li>
+      </ol>
+      <ul class="study-gestures">
+       <li><img src="human/gesture-1.webp" loading="lazy" alt="" width="520" height="325"><b data-zh="允许">Allowed</b><span data-zh="张开手掌按压">Open palm</span></li>
+       <li><img src="human/gesture-2.webp" loading="lazy" alt="" width="520" height="325"><b data-zh="允许">Allowed</b><span data-zh="伸直手指按压">Extended fingers</span></li>
+       <li><img src="human/gesture-3.webp" loading="lazy" alt="" width="520" height="325"><b data-zh="禁止">Avoid</b><span data-zh="弯指抓握">Grasping</span></li>
+       <li><img src="human/gesture-4.webp" loading="lazy" alt="" width="520" height="325"><b data-zh="禁止">Avoid</b><span data-zh="捏夹物体">Pinching</span></li>
+      </ul>
+      <p class="study-note" data-zh="不要横向摸索、掀开海绵、移动或直接触碰物品。按示范力度操作，不要把海绵压到底。如感到不适或发现样品破损，立即停止并告知实验人员。">Do not slide sideways, lift the foam, move the object or touch it directly. Stay within the demonstrated force limit and never press the foam flat. Stop and tell the experimenter if you feel discomfort or notice damage.</p>
+     </details>
+     <details id="illustrated-test">
+      <summary><span data-zh="图示试卷 · 14 件候选物与作答示例">Illustrated test · 14 objects and a sample response</span></summary>
+      <p class="study-note" data-zh="共 14 题。每题从 A–N 中选出三个不同的编号，按可能性从高到低排序，给每项填写整数百分比，合计 100%。不同题可以重复选择同一编号，不要根据之前的答案排除选项。">For each of 14 trials, rank three different letters from A–N in descending order of likelihood. Assign whole percentages that add up to 100%. Letters can repeat across trials, so keep all options in play.</p>
      <p class="study-note" data-zh="照片来自受试者试卷，物品未按统一比例展示。">Photos from the test sheet. Objects are not shown to scale.</p>
      <ul class="study-items">
       <li><img loading="lazy" src="human/A.webp" width="420" height="280" alt=""><b>A</b><span data-zh="浅蓝色小块积木">Small light blue block</span></li>
@@ -847,8 +871,20 @@ nav a{white-space:nowrap}
       <li><img loading="lazy" src="human/M.webp" width="420" height="280" alt=""><b>M</b><span data-zh="黑笔">Black pen</span></li>
       <li><img loading="lazy" src="human/N.webp" width="420" height="280" alt=""><b>N</b><span data-zh="卤蛋">Braised egg</span></li>
      </ul>
-    </details>
+    <div class="study-answer">
+     <div><h3 data-zh="作答示例与评分">Example response and scoring</h3>
+      <p data-zh="Top-1 统计首选命中的题目比例，Top-3 统计前三项中包含正确物品的题目比例。示例中的百分比只表示三项之间的相对信心。">Top-1 counts the fraction of trials where the first choice is correct. Top-3 counts the fraction where any of the three choices is correct. The example percentages show relative confidence among those choices alone.</p>
+     </div>
+     <div class="study-bars">
+      <div>C<i style="--share:72%"></i>72%</div>
+      <div>A<i style="--share:21%"></i>21%</div>
+      <div>B<i style="--share:7%"></i>7%</div>
+      <small class="study-note" data-zh="试卷示例，非受试者数据">Example from the test sheet. No participant data.</small>
+     </div>
+    </div>
     <p class="study-note" data-zh="人工实验从 14 件实物中选出前三项，模型辨认题只提供两个名称。两种任务的正确率不能直接比较。">People rank three of 14 objects by touch. The model chooses between two names from displacement charts. Accuracy on these tasks is not directly comparable.</p>
+     </details>
+    </div>
    </article>
   </div>
  </section>
