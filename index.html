@@ -39,8 +39,8 @@ nav a[aria-current]:after{transform:scaleX(1)}
 #language svg{width:19px;height:19px;stroke-width:1.5}
 #language:hover,.playback button:hover,footer a:last-child:hover{color:var(--orange)}
 #menu{display:none}
-.story{height:calc(max(var(--vh),620px)*1.5);position:relative}
-.stage{height:calc(100% / 1.5);min-height:620px;position:sticky;top:0;isolation:isolate;overflow:hidden;background:#000}
+.story{height:max(var(--vh),620px);position:relative}
+.stage{height:100%;min-height:620px;position:relative;isolation:isolate;overflow:hidden;background:#000}
 .visual,.visual:after,#field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .visual{z-index:-1;contain:strict;background:#000}
 .visual:after{content:"";background:linear-gradient(0deg,#000d,transparent 13%),linear-gradient(90deg,#0003,transparent 40%);z-index:5}
@@ -160,7 +160,7 @@ h3{font-size:1.05rem;letter-spacing:-.02em}
  .brand{font-size:1.04rem}
  .tools{gap:10px}
  #language{font-size:.86rem}
- .story{height:calc(max(var(--vh),715px)*1.5)}
+ .story{height:max(var(--vh),715px)}
  .stage{min-height:715px}
  .intro{width:87%;top:auto;bottom:calc(10% + 28px)}
  .intro{transform:none}
@@ -221,7 +221,7 @@ html{scrollbar-gutter:stable;scrollbar-color:#474747 #050505}
 .arriving .intro .actions{animation-delay:.33s}
 .pressing .intro h1 span{color:#ffa459;text-shadow:0 0 .3em #ff5c00b0}
 @media(max-width:740px),(max-aspect-ratio:9/10){
- .story{height:calc(max(var(--vh),628px)*1.5)}
+ .story{height:max(var(--vh),628px)}
  .stage{min-height:628px}
  .visual:after{background:linear-gradient(to bottom,transparent calc(var(--textTop,49%) - 98px),#000e calc(var(--textTop,49%) + 4px),#000 72%,#000 100%)}
  #mast{background-image:linear-gradient(#000d,#0005 71%,transparent)}
@@ -246,19 +246,6 @@ html{scrollbar-gutter:stable;scrollbar-color:#474747 #050505}
  .actions{gap:6px}
  #language{font-size:.81rem}
  .copy p{font-size:1rem}
-}
-.bridge{pointer-events:none;opacity:0}
-.bridge h2{width:8.4em;margin:.38em 0}
-.bridge p{max-width:22em}
-@media(max-width:740px),(max-aspect-ratio:9/10){
- .bridge{bottom:18%;top:auto}
- .bridge h2,:lang(zh-CN) .bridge h2{max-width:100%;width:100%;font-size:clamp(2.1rem,9vw,4.5rem);margin:.47em 0}
- .bridge .kicker{font-size:.75rem;letter-spacing:.08em}
- .bridge p{max-width:25em}
- .bridge [data-zh]{text-wrap:pretty}
-}
-@media(max-width:740px) and (max-height:745px){
- .bridge{bottom:14%}
 }
 #team .team-names,#team .team-guidance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.7vw,30px) 3%;font-size:clamp(1.12rem,1.85vw,2rem);letter-spacing:-.032em;line-height:1.3}
 #team .team-names{list-style:none;padding:0;margin:0}
@@ -691,11 +678,6 @@ nav a{white-space:nowrap}
      <button class="pill hold" id="press"><svg><use href="#finger"/></svg><span data-zh="长按体验">Press &amp; hold</span></button>
     </div>
    </div>
-   <div class="bridge copy" inert>
-    <div class="kicker" data-zh="标记点位移示意">Marker motion · Illustration</div>
-    <h2 data-zh="看不见物体，看得见形变。">The surface moves<span>.</span></h2>
-    <p data-zh="传感器内部的相机拍下接触面的形变。按压时，表面的 24 个标记点会怎样移动？">A camera inside the sensor watches 24 tiny markers. As the foam presses against the sensor, the dots shift across its surface.</p>
-   </div>
    <div class="stage-foot">
     <a class="scroll-link" href="#film"><i></i><span data-zh="向下滚动探索">Scroll to explore</span></a>
     <div class="playback">
@@ -844,12 +826,12 @@ nav a{white-space:nowrap}
  </div>
 </section>
 <script>
-/* Perspective particle surface and marker motion. No recorded measurements. */
+/* Perspective particle surface. No recorded measurements. */
 (() => {
   'use strict';
   const $ = s => document.querySelector(s);
   const stage = $('.stage'), surface = $('#field'), hand = $('#hand'), light = $('#flare');
-  const intro = $('.intro'), bridge=$('.bridge'), story = $('.story');
+  const intro = $('.intro'), story = $('.story');
   const ctx = surface.getContext('2d', {alpha:true});
   const blur = document.createElement('canvas'), bloom = blur.getContext('2d');
   const {sin,cos,exp,sqrt,PI,abs,min,max,pow} = Math, tau=2*PI;
@@ -861,7 +843,7 @@ nav a{white-space:nowrap}
   function smooth(a,b,n){const f=clamp((n-a)/(b-a));return f*f*(3-2*f)}
   const lerp=(a,b,k)=>a+(b-a)*k;
   const bell=x=>exp(-x*x);
-  let w,h,dpr,px,py,scale,handW,narrow,markY,view=0,scroll=0,active=true;
+  let w,h,dpr,px,py,scale,handW,narrow,scroll=0,active=true;
   let t=motion.matches?2.6:0,paused=motion.matches,press=false,force=0,velocity=0,burst=-10,hover=0;
   let held=false,frame=0,last=0,dirty=true,coords=[],dust=[];
   const color=[];
@@ -917,10 +899,9 @@ nav a{white-space:nowrap}
     scale=narrow?min(w*1.58,h*.91):min(w,h*2.14);
     px=narrow?w*.525:w*.681;
     py=narrow?min(h*.355, intro.offsetTop-90):h*.635;
-    if(narrow)stage.style.setProperty('--textTop',min(intro.offsetTop,bridge.offsetTop)+'px');
+    if(narrow)stage.style.setProperty('--textTop',intro.offsetTop+'px');
     handW=narrow?max(w*.86,py*2.04):max(.677*w,py*2.05);
     hand.style.width=handW+'px';
-    markY=narrow?min(h*.287,bridge.offsetTop*.58):h*.465;
     surfaceGeometry();
     navigate();
     request();
@@ -978,39 +959,8 @@ nav a{white-space:nowrap}
       ctx.fillRect(xa,y,size,size);
     }
   }
-  // The six rows and four columns match the dashboard layout. Stationary
-  // rings mark rest positions. The motion below is deliberately illustrative.
-  function markers(now,strength){
-    if(strength<.001)return;
-    const unit=narrow?min(w*.115,h*.053):min(h*.082,w*.06);
-    const cx=narrow?w*.5:w*.71,cy=markY+unit*(narrow?.12:-.32);
-    const pressLevel=.5+.49*cos(now*2.6);
-    ctx.save();
-    ctx.globalAlpha=strength;
-    for(let j=0;j<6;j++){
-      for(let i=0;i<4;i++){
-        const x=i-1.5,y=j-2.5,v=Math.hypot(x,y);
-        const mix=smooth(0,.8,strength);
-        const ax=lerp(px+x*unit*.27,cx+x*unit,mix);
-        const ay=lerp(py+unit*(y*.09+x*.023),cy+y*unit,mix);
-        const a=bell(v/2.25)*(.15+pressLevel*.85);
-        const bx=ax+(x+.19)*unit*a*.58, by=ay+(y+.12)*unit*a*.53;
-        ctx.lineWidth=1;
-        ctx.strokeStyle='rgba(255,176,128,0.55)';
-        ctx.beginPath();ctx.arc(ax,ay,unit*.079,0,tau);ctx.stroke();
-        ctx.strokeStyle='#ff753e';
-        ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
-        const glow=ctx.createRadialGradient(bx,by,0,bx,by,unit*.4);
-        glow.addColorStop(0,'#ff6b24bc');glow.addColorStop(.33,'#ff571735');glow.addColorStop(1,'#ff4c0000');
-        ctx.fillStyle=glow;ctx.fillRect(bx-unit*.4,by-unit*.4,unit*.8,unit*.8);
-        ctx.fillStyle=ink(.74+a*.56);
-        ctx.beginPath();ctx.arc(bx,by,unit*(.067+.022*a),0,tau);ctx.fill();
-      }
-    }
-    ctx.restore();
-  }
   function draw(){
-    const phase=smooth(.105,.59,view);
+    const phase=0;
     const drop=smooth(0,.99,t),contact=smooth(.38,1.03,t);
     const pulse=sin(t*1.35);
     const pressure=.014+.003*pulse+.029*force+.006*hover-.0055*bell((t-1.22)/.14);
@@ -1028,7 +978,6 @@ nav a{white-space:nowrap}
     ctx.globalCompositeOperation='source-over';
     field(t,base,d,contact,phase);
     sparks(t,phase,contact,cy);
-    markers(t,smooth(.24,.41,view));
     // A short, outward-traveling front follows a fresh contact or release.
     const age=t-burst;
     if(age>=0 && age<1.92 && phase<.9){
@@ -1061,16 +1010,6 @@ nav a{white-space:nowrap}
   function navigate(){
     scroll=story.getBoundingClientRect().top;
     active=scroll>-story.offsetHeight&&scroll<h;
-    view=min(.5,clamp(-scroll/h));
-    const progress=smooth(.115,.35,view);
-    intro.style.opacity=String(1-smooth(.105,.304,view));
-    intro.style.transform='translate3d(0,calc('+(narrow?'0%':'-50%')+' - '+(progress*65)+'px),0)';
-    intro.style.pointerEvents=view<.265?'auto':'none';
-    intro.inert=view>=.265;
-    bridge.style.opacity=String(smooth(.245,.375,view));
-    const drift=(1-smooth(.235,.39,view))*44;
-    bridge.style.transform='translate3d(0,calc('+(narrow?'0%':'-50%')+' + '+drift+'px),0)';
-    bridge.inert=view<.265;
     request();
   }
   function request(){dirty=true;if(!frame&&active)frame=requestAnimationFrame(loop)}
@@ -1101,7 +1040,6 @@ nav a{white-space:nowrap}
   }
   function pressNow(on){
     if(press===on)return;
-    if(on&&view>.265)return;
     press=on;
     if(!paused)burst=t;
     $('#press').classList.toggle('active',on);
@@ -1110,7 +1048,7 @@ nav a{white-space:nowrap}
   }
   const button=$('#press');
   function start(e){
-    if(e.button!==0||view>.265||e.target.closest('a, button:not(#press)'))return;
+    if(e.button!==0||e.target.closest('a, button:not(#press)'))return;
     if(e.target!==button&&!button.contains(e.target)&&e.clientX<w*.47&&!narrow)return;
     pressNow(true);
   }
@@ -1121,7 +1059,7 @@ nav a{white-space:nowrap}
   button.addEventListener('blur',()=>pressNow(false));
   button.addEventListener('click',e=>{if(e.detail===0){pressNow(true);setTimeout(()=>pressNow(false),720)}});
   stage.addEventListener('pointermove',e=>{
-    if(e.pointerType==='touch'||view>.2||paused)return;
+    if(e.pointerType==='touch'||paused)return;
     const r=Math.hypot(e.clientX-px,e.clientY-py);
     hover=bell(r/(scale*.18));
   });
