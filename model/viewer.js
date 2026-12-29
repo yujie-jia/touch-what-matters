@@ -44,6 +44,11 @@
       dialog.append(large);
       dialog.onclose=()=>dialog.remove();
       dialog.showModal();
+      if(mode===1 && media.tagName==='CANVAS'){
+        delete large.dataset.sharp;
+        raw(large.getContext('2d'),+media.dataset.frame);
+        raw(large.getContext('2d'),+media.dataset.frame,true);
+      }
     };
     return {cell, value:tag(line,'small'), plane};
   }
@@ -167,31 +172,72 @@
       }
     });
   }
-  // Each WebP packs sixteen frames of the same press, in reading order.
-  function tile(j){
-    const key=(round+1)+'-'+String(j>>4).padStart(2,'0');
-    if(!frames.has(key)){
+  // Preview atlases contain 8 × 8 time-ordered frames. Keep the original
+  // 4 × 4 atlases for inspecting a paused frame or zooming into it.
+  const previews=new Map();
+  let detailTimer;
+  function tile(i,full=false,priority='auto'){
+    const cache=full?frames:previews;
+    const id=full?String(i>>4).padStart(2,'0'):String(i>>6);
+    const key=(round+1)+'-'+id;
+    if(!cache.has(key)){
       const im=new Image();
+      im.fetchPriority=priority;
       const pending=new Promise((resolve,reject)=>{
         im.onload=()=>resolve(im);
-        im.onerror=()=>{frames.delete(key);reject(new Error(key))};
-        im.src='model/frames/'+key+'.webp';
+        im.onerror=()=>{if(cache.get(key)===pending)cache.delete(key);reject(new Error(key))};
+        im.src='model/'+(full?'frames':'preview')+'/'+key+'.webp';
       });
-      frames.set(key,pending);
-      if(frames.size>9)frames.delete(frames.keys().next().value);
+      cache.set(key,pending);
+      if(cache.size>(full?3:8))cache.delete(cache.keys().next().value);
     }
-    return frames.get(key);
+    return cache.get(key);
   }
-  function raw(g,i){
-    const slot=i%16;
-    g.canvas.dataset.frame=i;
-    const current=()=>g.canvas.isConnected&&+g.canvas.dataset.frame===i;
-    tile(i).then(im=>{
-      if(current()){g.drawImage(im,slot%4*640,(slot>>2)*480,640,480,0,0,640,480);g.canvas.dataset.painted=i}
-    }).catch(()=>{
-      if(current()){stop();g.clearRect(0,0,640,480);text(g,tr('Frame unavailable','画面未载入'),320,240,24,hot)}
+  function ahead(i){
+    for(let j=(i>>6)+1;j<=(i>>6)+2 && j*64<r.ms.length;j++){
+      tile(j*64,false,'low').catch(()=>{});
+    }
+  }
+  function raw(g,i,detail=false){
+    const el=g.canvas;
+    el.dataset.frame=i;
+    const current=()=>el.isConnected && +el.dataset.frame===i;
+    function draw(im,full){
+      if(!current() || (!full && el.dataset.sharp===String(i)))return;
+      const n=full?4:8,w=full?640:192,h=full?480:144;
+      g.drawImage(im,i%n*w,(Math.floor(i/n)%n)*h,w,h,0,0,640,480);
+      el.dataset.painted=i;
+      if(full)el.dataset.sharp=i;
+      else delete el.dataset.sharp;
+    }
+    const sharp=()=>tile(i,true).then(im=>draw(im,true));
+    if(detail){
+      sharp().catch(()=>{});return;
+    }
+    tile(i).then(im=>draw(im,false)).catch(()=>{
+      if(!current())return;
+      sharp().catch(()=>{
+        if(!current())return;
+        stop();g.clearRect(0,0,640,480);
+        text(g,tr('Frame unavailable','画面未载入'),320,240,24,hot);
+      });
     });
   }
+  function sharpen(){
+    clearTimeout(detailTimer);
+    if(mode!==1 || playing)return;
+    const el=$('screen').querySelector('canvas');
+    if(!el || !el.dataset.frame)return;
+    const i=+el.dataset.frame;
+    detailTimer=setTimeout(()=>{
+      if(el.isConnected && !playing && +el.dataset.frame===i)raw(el.getContext('2d'),i,true);
+    },180);
+  }
+  // Warm the reference and first visible instant when the model explorer loads.
+  const ref=new Image();
+  ref.fetchPriority='low';ref.src='model/reference.webp';
+  tile(frame,false,'low').catch(()=>{});
+  tile(0,false,'low').catch(()=>{});
   function reference(){
     const label=tr('Resting reference','静止参考帧'),p=panel(label);
     const im=tag(p.plane,'img');im.alt=label;im.src='model/reference.webp';im.width=640;im.height=480;
@@ -202,7 +248,7 @@
     plots.push(()=>{
       const index=grid?r.idx[page*20+10]:frame;
       p.value.textContent=sec(r.ms[index]);raw(g,index);
-      if(playing&&frame%16===0&&frame+16<r.ms.length)tile(frame+16).catch(()=>{});
+      if(playing)ahead(index);else sharpen();
     });
   }
   function sheet(){
@@ -222,7 +268,7 @@
     }
   }
   function stop(){
-    playing=false;cancelAnimationFrame(raf);
+    playing=false;cancelAnimationFrame(raf);sharpen();
     if(playButton) playButton.textContent=tr('Play','播放');
   }
   function paint(){
@@ -238,7 +284,8 @@
   }
   function toggle(){
     if(playing)return stop();
-    if(frame===r.ms.length-1)frame=0;
+    if(frame===r.ms.length-1){frame=0;paint()}
+    if(mode===1)ahead(frame);
     playing=true;playButton.textContent=tr('Pause','暂停');
     epoch=performance.now()-r.ms[frame]/speed;
     function tick(now){
