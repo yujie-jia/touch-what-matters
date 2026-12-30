@@ -65,6 +65,26 @@ h2{font-size:clamp(2.9rem,5.15vw,6.8rem);line-height:1.05;margin:.37em 0 .73em -
 .actions{display:flex;align-items:center;gap:14px;margin-top:clamp(26px,4.45vh,62px)}
 .pill{font-size:1rem;font-weight:700;letter-spacing:-.025em;display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:0 26px;border-radius:90px;height:54px;transition:background .2s,box-shadow .2s,color .2s,border-color .2s,transform .2s}
 .pill svg{width:20px;height:20px}
+.project-links{display:flex;align-items:center;gap:clamp(16px,1.7vw,30px);margin-top:clamp(11px,2vh,26px);width:max-content;max-width:100%}
+.project-links a{display:inline-flex;align-items:center;gap:.38em;min-height:42px;white-space:nowrap;font-size:clamp(.91rem,1.12vw,1.1rem);font-weight:700;letter-spacing:-.02em;transition:color .2s}
+.project-links svg{color:var(--orange);width:.86em;height:.86em;stroke-width:2.05;stroke-linecap:square;stroke-linejoin:miter;transition:transform .2s}
+.project-links a:is(:hover,:focus-visible){color:var(--orange)}
+.project-links a:is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
+@media(max-width:850px){.project-links{gap:16px}.project-links a{font-size:.88rem}}
+@media(max-width:740px),(max-aspect-ratio:9/10){
+ .project-links{gap:clamp(12px,3.4vw,26px);margin-top:8px}
+ .project-links a{font-size:clamp(.76rem,3.55vw,1rem);min-height:42px;gap:.29em}
+}
+@media(max-width:359px){
+ .project-links{gap:9px}
+ .project-links a{font-size:clamp(.68rem,3.55vw,.78rem);gap:.22em}
+}
+@media(min-width:741px) and (max-height:615px) and (min-aspect-ratio: 10/9){
+ .intro h1{font-size:clamp(3.5rem,12.6vh,5rem);margin-block:.18em .21em}
+ .intro .actions{margin-top:18px}
+ .intro .pill{height:46px}
+ .project-links{margin-top:9px}
+}
 .primary{color:#080808;background:#f8f8f8;padding-left:22px}
 .primary:hover{background:#fff;transform:translateY(-2px);box-shadow:0 0 30px #ffffff30}
 .hold{border:1px solid #ffffff4f;background:#06060699;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -210,11 +230,12 @@ html{scrollbar-gutter:stable;scrollbar-color:#474747 #050505}
  45%{text-shadow:0 0 .38em #ff4c00d9;color:#ffab62}
  100%{text-shadow:0 0 .1em transparent;color:#ff622f}
 }
-.arriving .intro :is(.kicker,h1,p,.actions){animation:emerge .75s cubic-bezier(.16,1,.3,1) backwards}
+.arriving .intro :is(.kicker,h1,p,.actions,.project-links){animation:emerge .75s cubic-bezier(.16,1,.3,1) backwards}
 .arriving h1 span{animation:ignite .85s .81s ease-in-out}
 .arriving .intro h1{animation-delay:.09s}
 .arriving .intro p{animation-delay:.22s}
 .arriving .intro .actions{animation-delay:.33s}
+.arriving .intro .project-links{animation-delay:.4s}
 .pressing .intro h1 span{color:#ffa459;text-shadow:0 0 .3em #ff5c00b0}
 @media(max-width:740px),(max-aspect-ratio:9/10){
  .story{height:max(var(--vh),628px)}
@@ -242,6 +263,22 @@ html{scrollbar-gutter:stable;scrollbar-color:#474747 #050505}
  .actions{gap:6px}
  #language{font-size:.81rem}
  .copy p{font-size:1rem}
+}
+@media(min-width:540px) and (max-height:560px) and (orientation:landscape){
+ :root{--bar:60px}
+ .story{height:max(var(--vh),440px)}
+ .stage{min-height:440px}
+ .visual:after{background:linear-gradient(90deg,#000d 32%,#000a 51%,transparent 65%)}
+ .intro{top:calc(var(--bar) + clamp(6px,22vh - 78px,46px));bottom:auto;transform:none;width:54%}
+ .intro .kicker{font-size:.67rem}
+ .intro h1{font-size:clamp(2.45rem,min(7.7vw,12.3vh),4rem);margin-block:.15em .18em}
+ .intro.copy p{font-size:clamp(.83rem,3.8vh,1rem);line-height:1.3;width:min(46vw,26em)}
+ .intro .actions{margin-top:clamp(10px,3.3vh,18px);gap:10px}
+ .intro .pill{height:clamp(36px,10.5vh,44px);font-size:.83rem;gap:6px;padding:0 13px}
+ .intro .pill svg{width:16px}
+ .project-links{margin-top:4px;gap:clamp(10px,1.8vw,20px)}
+ .project-links a{min-height:37px;font-size:clamp(.74rem,1.65vw,.91rem);gap:.26em}
+ .stage-foot{bottom:12px}
 }
 #team .team-names,#team .team-guidance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,1.7vw,30px) 3%;font-size:clamp(1.12rem,1.85vw,2rem);letter-spacing:-.032em;line-height:1.3}
 #team .team-names{list-style:none;padding:0;margin:0}
@@ -562,10 +599,7 @@ nav a{white-space:nowrap}
 
 #team a{transition:color .22s}
 #team a:hover,#team a:focus-visible{color:#ff804c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.team-history{display:flex;align-items:center;align-self:center;gap:11px;color:var(--orange);font-size:clamp(1rem,1.32vw,1.38rem);letter-spacing:-.025em}
-.team-history svg{width:1.22em;height:1.22em}
 @media(min-width:741px){#team .team-names,#team .team-guidance{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:740px){#team .team-history{grid-column:1/-1;padding-top:10px}}
 </style>
 <style>
 #results{--soft:#aaa9ab;--hot:#ff7947;scroll-margin-top:var(--bar)}
@@ -580,13 +614,13 @@ nav a{white-space:nowrap}
 #results .rx-primary{background:#ff622f0e}
 #results .rx-primary th b,#results .rx-primary td:nth-child(2){color:var(--hot)}
 #results .rx-desc{font-size:1rem;max-width:87ch;line-height:1.6;margin:9px 0}
-#model-inputs .rx-foot{margin-top:15px}
 #results .rx-control{color:#bcbcbf}
 #results .model-scores td:nth-child(2){font-weight:700}
 #results .model-scores td:last-child,#results .model-scores th[scope=col]:last-child{color:#ff895f;font-weight:700}
 #results .model-scores td:last-child small{width:5.2em}
 #results .rx-control:last-child td:last-child{color:inherit}
 #results .rank-breakdown{border-block:1px solid #333;margin:23px 0 18px}
+#results .rank-breakdown>p:last-child{margin-bottom:22px}
 #results .rank-breakdown summary{padding:17px 0;display:flex;align-items:center;justify-content:space-between;list-style:none;gap:16px;font-size:clamp(1rem,1.33vw,1.4rem);font-weight:700;cursor:pointer}
 #results .rank-breakdown summary::-webkit-details-marker{display:none}
 #results .rank-breakdown summary:after{content:"+";font-size:1.45em;font-weight:400;line-height:1;color:var(--hot)}
@@ -595,7 +629,6 @@ nav a{white-space:nowrap}
 #results .rank-breakdown table{margin:15px 0}
 #results .rank-breakdown :is(th,td){padding:10px 8px;font-size:clamp(.93rem,1.18vw,1.2rem)}
 #results .rank-breakdown td:last-child{font-weight:700}
-#results .rank-breakdown .rx-foot{margin:18px 0 24px}
 #results .rank-breakdown th:first-child{width:22%}
 #results :is(th,td):first-child{padding-left:0}
 #results :is(th,td):last-child{padding-right:0}
@@ -614,20 +647,13 @@ nav a{white-space:nowrap}
  #results .model-scores thead th:last-child{width:23%;font-size:clamp(.68rem,3.15vw,.9rem);text-wrap:balance}
  #results .model-scores td:last-child small{width:auto}
  #results .model-scores thead th:last-child:lang(zh-CN){text-wrap:nowrap}
- #results .rank-breakdown .rx-foot a{font-size:.88rem}
  #results table{table-layout:fixed}
  #results th:first-child{width:24%;overflow-wrap:anywhere}
  #results small,#results th[scope=row] b{display:block;width:auto}
  #results small{font-size:.73rem;margin-top:2px}
  #results .rx-desc{font-size:.85rem}
- #model-inputs .rx-foot,#results .rx-foot{gap:16px}
- #model-inputs .rx-foot a,#results .rx-foot a{font-size:.85rem}
 }
 
-.rx-foot{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-top:28px}
-.rx-foot a{font-weight:700;border-bottom:1px solid #555;padding-bottom:4px;font-size:.98rem}
-.rx-foot a:hover{border-color:var(--hot)}
-.rx-foot a:after{content:' ↗';color:var(--hot);margin-left:4px}
 </style>
 <style>
 #film{background:#030303;scroll-margin-top:var(--bar)}
@@ -651,12 +677,11 @@ nav a{white-space:nowrap}
 <style>/* Experiment protocols */
 #experiments .section-in{padding-top:calc(var(--bar) + 30px)}
 #experiments article{scroll-margin-top:calc(var(--bar) + 32px)}
-.study-jump,.study-docs{display:flex;flex-wrap:wrap;gap:10px 30px}
+.study-jump{display:flex;flex-wrap:wrap;gap:10px 30px}
 .study-jump{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:clamp(36px,4vw,74px)}
-.study-jump a,.study-docs a{display:flex;align-items:center;gap:10px;min-height:42px;font-weight:600;letter-spacing:-.02em}
-.study-jump a:after,.study-docs a:after{content:'↓';color:var(--orange)}
-.study-docs a:after{content:'↗'}
-.study-jump a:hover,.study-docs a:hover{color:var(--orange)}
+.study-jump a{display:flex;align-items:center;gap:10px;min-height:42px;font-weight:600;letter-spacing:-.02em}
+.study-jump a:after{content:'↓';color:var(--orange)}
+.study-jump a:hover{color:var(--orange)}
 #experiments h2{font-size:clamp(2.45rem,4.55vw,5.6rem);margin-bottom:.55em}
 #experiments h2:lang(zh-CN){letter-spacing:-.04em;font-size:clamp(2rem,4vw,5rem)}
 #experiments .section-in>article+article{border-top:1px solid var(--line);margin-top:clamp(44px,5.3vw,94px);padding-top:clamp(28px,3.5vw,58px)}
@@ -669,7 +694,6 @@ nav a{white-space:nowrap}
 @media(max-width:359px){#experiments .study-jump a{font-size:.78rem}}
 .human-film{width:min(100%,1248px,max(560px,calc((var(--vh) - var(--bar) - 172px) * 16 / 9)));margin:28px auto 0}
 #human-experiments video{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#111}
-.study-docs{justify-content:center;margin-top:12px;gap:4px 24px;font-size:.96rem}
 #human-results table{width:100%;border-collapse:collapse;margin:22px 0;font-variant-numeric:tabular-nums}
 #human-results th,#human-results td{text-align:right;padding:15px 0 15px 12px;border-bottom:1px solid var(--line)}
 #human-results th:first-child{text-align:left;padding-left:0}
@@ -726,7 +750,6 @@ nav a{white-space:nowrap}
  .study-items{grid-template-columns:repeat(2,1fr)}
  .study-jump{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.85rem}
  .study-jump a{gap:5px;line-height:1.25}
- .study-docs{font-size:.9rem}
  #experiments .kicker{letter-spacing:.055em}
 }
 </style>
@@ -741,11 +764,8 @@ nav a{white-space:nowrap}
 #paper h2{margin:.48em 0 .45em;font-size:clamp(2.2rem,3.7vw,4.2rem);line-height:1.07;letter-spacing:-.052em;text-wrap:balance}
 #paper .byline{font-size:clamp(1.04rem,1.4vw,1.4rem);color:#eee}
 #paper .pub-info{color:#a8a8ae;font-size:1rem;margin-top:.32rem}
-#paper .paper-cover{position:relative;display:block;width:100%;box-shadow:0 12px 40px #000a;transition:transform .28s}
-#paper .paper-cover:hover{transform:translateY(-5px)}
-#paper .paper-cover img{width:100%;height:auto}
-#paper .rx-foot{gap:14px 26px;margin:24px 0}
-#paper .rx-foot a:first-child{color:#ff814e;border-color:currentColor}
+#paper .paper-cover{display:block;width:100%;height:auto;box-shadow:0 12px 40px #000a}
+#paper details{margin-top:22px}
 #paper summary{cursor:pointer;width:fit-content;color:#ccc;font-size:.94rem}
 #paper details[open] summary{color:#ff814e}
 #paper pre{font:400 .79rem/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 18px;background:#191919;border-left:2px solid var(--orange);color:#ddd;user-select:all}
@@ -764,7 +784,6 @@ nav a{white-space:nowrap}
 @media(max-width:740px){
  #paper .section-in{grid-template-columns:1fr;gap:24px}
  #paper .paper-cover{width:min(78%,265px);justify-self:center}
- #paper .rx-foot{gap:16px 20px} #paper .rx-foot a{font-size:.92rem}
  #paper h2{font-size:clamp(1.95rem,7.35vw,2.75rem);letter-spacing:-.046em}
 }
 </style>
@@ -820,6 +839,7 @@ nav a{white-space:nowrap}
  <symbol id="pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.5" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4.5" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 .8 6"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+ <symbol id="outward" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.1" ry="9.4"/><path d="M3 12h18"/></symbol>
  <symbol id="finger" viewBox="0 0 24 24"><path d="M7.5 12V8a4.5 4.5 0 0 1 9 0v1M4 11V8a8 8 0 0 1 16 0v4" transform="translate(0 1)"/><path d="M9.7 14.4V9.6a2 2 0 1 1 4 0v3l.9-.1a1.7 1.7 0 0 1 1.3.6l.8-.1a2 2 0 0 1 1.7.9l.5.1a2.4 2.4 0 0 1 2.1 2.3v2.1l-.9 4H10l-4.1-5.7c-1.1-1.6.2-3.1 1.9-2.4l2 1.3Z" fill="black"/></symbol>
 </svg>
@@ -857,6 +877,11 @@ nav a{white-space:nowrap}
     <div class="actions">
      <button class="pill primary" id="watch"><svg><use href="#play"/></svg><span data-zh="观看实拍">Watch demo</span></button>
      <button class="pill hold" id="press"><svg><use href="#finger"/></svg><span data-zh="长按体验">Press &amp; hold</span></button>
+    </div>
+    <div class="project-links">
+     <a href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener"><span data-zh="论文 PDF">Paper PDF</span><svg aria-hidden="true"><use href="#outward"/></svg></a>
+     <a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener"><span>Hugging Face</span><svg aria-hidden="true"><use href="#outward"/></svg></a>
+     <a href="https://github.com/yujie-jia/active-tactile" target="_blank" rel="noopener"><span data-zh="GitHub 源码">GitHub code</span><svg aria-hidden="true"><use href="#outward"/></svg></a>
     </div>
    </div>
    <div class="stage-foot">
@@ -940,10 +965,6 @@ nav a{white-space:nowrap}
     <div class="kicker" id="human-label" data-zh="01　人工实验">01　Human experiments</div>
     <div class="human-film">
      <video id="human-press" aria-labelledby="human-label" src="human/press.mp4?v=2" data-poster="human/press.jpg?v=2" width="1248" height="702" playsinline muted controls preload="none"></video>
-     <div class="study-docs">
-      <a href="human/guide.pdf" target="_blank" rel="noopener" data-zh="受试者说明 PDF">Participant guide PDF</a>
-      <a href="human/test.pdf" target="_blank" rel="noopener" data-zh="图示试卷 PDF">Illustrated test PDF</a>
-     </div>
     </div>
     <div class="study-folds">
      <details id="participant-guide">
@@ -1026,7 +1047,6 @@ nav a{white-space:nowrap}
      <div class="mi-transport"></div>
      <p class="mi-explain" aria-live="polite"></p>
      <p class="mi-note" data-zh="回放用于审阅。点击「模型实收图片」查看该配置的实际输入。模型看不到实物照片和正确答案。">The replay is for inspection. Open Model input to see the exact images used in the trial. The model never sees the object photo or its identity.</p>
-     <div class="rx-foot"><a href="#results" data-zh="查看识别结果">Recognition results</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile" data-zh="GitHub 源码" target="_blank" rel="noopener">GitHub code</a></div>
      <noscript>Enable JavaScript to compare the five tactile inputs.</noscript>
     </div>
    </article>
@@ -1061,10 +1081,9 @@ nav a{white-space:nowrap}
       </tbody>
      </table>
      <p class="rx-desc" data-zh="卤蛋对结果影响很大。R5 在卤蛋的三轮中给正确答案分配了 42%、23% 和 23%，合计 0.88 个期望命中，R3 三轮均为零。仅看其余 13 件物体，R5 为 3.05/39（7.82%），R3 为 3.47/39（8.90%）。这项补充分析说明结果会受个别物体影响。">The egg accounted for 0.88 expected hits in R5 (42%, 23% and 23%) and zero in R3. Across the other 13 objects, R5 scored 3.05/39 (7.82%) and R3 scored 3.47/39 (8.90%). This exploratory check shows how much one object can affect the comparison.</p>
-     <div class="rx-foot"><a href="model/expected-accuracy.csv" data-zh="下载人工与模型的分项统计 CSV" target="_blank" rel="noopener">Human and model scores by rank (CSV)</a></div>
     </details>
     <p class="rx-desc" data-zh="Top-1 是主要指标。期望正确率是补充指标，反映前三项内部的相对信心。三轮复用同一批按压，结果仅适用于这 14 件实物及其摆放，也受图片数量和版式影响。">Top-1 remains the primary metric. Expected accuracy summarizes relative confidence among the three choices. All runs reuse the same recordings. The results reflect these 14 placements, image counts and layouts.</p>
-    <div class="rx-foot"><a href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener" data-zh="论文 PDF">Paper PDF</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile" data-zh="GitHub 源码" target="_blank" rel="noopener">GitHub code</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip" data-zh="下载复算包" target="_blank" rel="noopener">Reproduce scores</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/results" data-zh="逐题结果" target="_blank" rel="noopener">Trial records</a></div></div></article>
+   </div></article>
   </div>
  </section>
  <section id="paper" class="section" aria-labelledby="paper-title">
@@ -1074,21 +1093,14 @@ nav a{white-space:nowrap}
     <h2 id="paper-title" lang="en">Touch What Matters: Evaluating Five Tactile Views for Object Recognition Through Foam</h2>
     <p class="byline" lang="en">NanoGenerator Group 6</p>
     <p class="pub-info" data-zh="英文研究稿 · 2026 年 12 月 · 含实验附录">Research manuscript · December 2026 · Includes appendices</p>
-    <div class="rx-foot">
-     <a href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener" data-zh="阅读论文 PDF">Read PDF</a>
-     <a href="paper/Touch-What-Matters.bib" download data-zh="下载 BibTeX" target="_blank" rel="noopener">Download BibTeX</a>
-     <a href="https://github.com/yujie-jia/active-tactile/tree/main/benchmark" data-zh="测评代码" target="_blank" rel="noopener">Code</a>
-     <a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" data-zh="实验数据" target="_blank" rel="noopener">Data</a>
-    </div>
     <details><summary data-zh="引用这篇论文">Cite this paper</summary><pre><code>@misc{nanogenerator2026touch,
   author = {{NanoGenerator Group 6}},
   title = {{Touch What Matters}: Evaluating Five Tactile Views for Object Recognition Through Foam},
   year = {2026},
-  howpublished = {Research manuscript},
-  url = {https://yujie-jia.github.io/touch-what-matters/paper/Touch-What-Matters.pdf}
+  howpublished = {Research manuscript}
 }</code></pre></details>
    </div>
-   <a class="paper-cover" href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener"><img src="paper/first-page.jpg" width="918" height="1188" loading="lazy" alt="Touch What Matters, page 1. Open the full PDF."></a>
+   <img class="paper-cover" src="paper/first-page.jpg" width="918" height="1188" loading="lazy" alt="Touch What Matters, page 1">
   </div>
  </section>
  <section class="section" id="team" aria-labelledby="team-title">
@@ -1106,7 +1118,6 @@ nav a{white-space:nowrap}
    <div class="team-guidance">
     <div><h3 data-zh="指导老师">Faculty Advisor</h3><span lang="en">Wenbo Ding</span></div>
     <div><h3 data-zh="合作同学">Collaborator</h3><a href="mem.html?member=rui" lang="en" target="_blank" rel="noopener">Rui Li</a></div>
-    <a class="team-history" href="mem.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v-4M4 6h4M4 6a9 9 0 1 1-1 9"/><path d="M12 7v5l3.5 2"/></svg><span data-zh="项目时间线">Project timeline</span></a>
    </div>
   </div>
  </section>
@@ -1179,6 +1190,7 @@ nav a{white-space:nowrap}
   const ctx = surface.getContext('2d', {alpha:true});
   const blur = document.createElement('canvas'), bloom = blur.getContext('2d');
   const {sin,cos,exp,sqrt,PI,abs,min,max,pow} = Math, tau=2*PI;
+  const landscapePhone = matchMedia('(min-width:540px) and (max-height:560px) and (orientation:landscape)');
   const small = matchMedia('(max-width:740px),(max-aspect-ratio: 9/10)');
   const motion = matchMedia('(prefers-reduced-motion:reduce)');
   let seed=1121;
@@ -1235,7 +1247,7 @@ nav a{white-space:nowrap}
     });
   }
   function resize(){
-    w=stage.clientWidth;h=stage.clientHeight;narrow=small.matches;
+    w=stage.clientWidth;h=stage.clientHeight;narrow=small.matches&&!landscapePhone.matches;
     dpr=min(2,max(1.2,window.devicePixelRatio||1));
     surface.width=Math.round(w*dpr);surface.height=Math.round(h*dpr);
     blur.width=Math.max(1,Math.floor(w/5));blur.height=Math.max(1,Math.floor(h/5));
