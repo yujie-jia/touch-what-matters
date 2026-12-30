@@ -355,23 +355,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 @media(max-width:355px){#mast .brand img{display:none}}
 </style>
+<style>
+@media(min-width:851px) and (max-width:1260px){
+ #mast nav{gap:clamp(10px,calc(5vw - 33px),23px);font-size:clamp(.81rem,1.33vw,.94rem)}
+ #mast .bar{gap:12px;padding-inline:3%}
+ #mast .tools{min-width:0;gap:8px}
+}
+@media(min-width:851px) and (max-width:955px){
+ #mast .brand img{width:23px} #mast .brand{font-size:.98rem;gap:6px}
+ #mast .home-link{border:0;min-width:28px}
+}
+</style>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.1" ry="9.4"/><path d="M3 12h18"/></symbol></svg>
 <header id="mast">
  <div class="bar">
-  <a href="index.html#overview" class="brand"><img width="34" height="38" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY2MjJmIiBzdHJva2Utd2lkdGg9IjIuNjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDIwIDIxKSI+CjxwYXRoIGQ9Ik0yIDIzdi0zQTE4IDE4IDAgMCAxIDI5IDQuNE0zMy40IDhhMTcuOSAxNy45IDAgMCAxIDQuNiAxMnY0Ii8+CjxwYXRoIGQ9Ik02IDMxYzEuMS0zLjguNS03LjMuNS0xMWExMy41IDEzLjUgMCAwIDEgMjcgMGMwIDMuNy4zIDYuNy0uMyAxMC44Ii8+CjxwYXRoIGQ9Ik05IDM2YzItNS44IDItOC44IDItMTZhOSA5IDAgMCAxIDE4IDBjLjEgNS40LjIgMTEtLjkgMTYuMyIvPgo8cGF0aCBkPSJNMTMuNiAzOWMxLjMtNC4zIDEuOC03LjkgMS45LTExLjNtMC01VjIwYTQuNSA0LjUgMCAwIDEgOSAwYzAgNi40LjIgMTMtMiAyMCIvPgo8cGF0aCBkPSJNMjAgMjBjMCA1LjIuNCAxNC0yIDIxIi8+CjwvZz48L3N2Zz4K">Touch What Matters</a>
+  <a href="index.html#overview" class="brand" target="_blank" rel="noopener"><img width="34" height="38" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY2MjJmIiBzdHJva2Utd2lkdGg9IjIuNjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDIwIDIxKSI+CjxwYXRoIGQ9Ik0yIDIzdi0zQTE4IDE4IDAgMCAxIDI5IDQuNE0zMy40IDhhMTcuOSAxNy45IDAgMCAxIDQuNiAxMnY0Ii8+CjxwYXRoIGQ9Ik02IDMxYzEuMS0zLjguNS03LjMuNS0xMWExMy41IDEzLjUgMCAwIDEgMjcgMGMwIDMuNy4zIDYuNy0uMyAxMC44Ii8+CjxwYXRoIGQ9Ik05IDM2YzItNS44IDItOC44IDItMTZhOSA5IDAgMCAxIDE4IDBjLjEgNS40LjIgMTEtLjkgMTYuMyIvPgo8cGF0aCBkPSJNMTMuNiAzOWMxLjMtNC4zIDEuOC03LjkgMS45LTExLjNtMC01VjIwYTQuNSA0LjUgMCAwIDEgOSAwYzAgNi40LjIgMTMtMiAyMCIvPgo8cGF0aCBkPSJNMjAgMjBjMCA1LjIuNCAxNC0yIDIxIi8+CjwvZz48L3N2Zz4K">Touch What Matters</a>
   <nav id="navigation" aria-label="Project">
-   <a href="index.html#overview" data-zh="概览">Overview</a>
-   <a href="index.html#film" data-zh="短片">Film</a>
-   <a href="index.html#setup" data-zh="实验装置">Setup</a>
-   <a href="index.html#experiments" data-zh="实验设计">Experiments</a>
-   <a href="index.html#results" data-zh="实验结果">Results</a>
-   <a href="index.html#team" data-zh="团队">Team</a>
-   <a href="mem.html" aria-current="page" data-zh="时间线" title="Project timeline">Mem</a>
+   <a href="index.html#overview" data-zh="概览" target="_blank" rel="noopener">Overview</a>
+   <a href="index.html#film" data-zh="短片" target="_blank" rel="noopener">Film</a>
+   <a href="index.html#setup" data-zh="实验装置" target="_blank" rel="noopener">Setup</a>
+   <a href="index.html#experiments" data-zh="实验设计" target="_blank" rel="noopener">Experiments</a>
+   <a href="index.html#results" data-zh="实验结果" target="_blank" rel="noopener">Results</a>
+   <a href="index.html#paper" data-zh="论文" target="_blank" rel="noopener">Paper</a>
+   <a href="index.html#team" data-zh="团队" target="_blank" rel="noopener">Team</a>
+   <a href="mem.html" aria-current="page" data-zh="时间线" title="Project timeline" target="_blank" rel="noopener">Mem</a>
   </nav>
   <div class="tools">
-   <a class="home-link" href="https://yujie-jia.github.io/" title="Yujie Jia · 个人主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span data-zh="返回主页">Home</span></a>
+   <a class="home-link" href="https://yujie-jia.github.io/" title="Yujie Jia · 个人主页" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span data-zh="返回主页">Home</span></a>
    <button id="language" aria-label="切换到中文"><svg><use href="index.html#globe"/></svg><span lang="zh-CN">中文</span></button>
    <button id="menu" aria-expanded="false" aria-controls="navigation" aria-label="Menu"><i></i><i></i></button>
   </div>
@@ -560,7 +572,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </ol>
 </main>
 <footer>
- <a class="brand" href="index.html#team"><img width="30" height="34" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY2MjJmIiBzdHJva2Utd2lkdGg9IjIuNjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDIwIDIxKSI+CjxwYXRoIGQ9Ik0yIDIzdi0zQTE4IDE4IDAgMCAxIDI5IDQuNE0zMy40IDhhMTcuOSAxNy45IDAgMCAxIDQuNiAxMnY0Ii8+CjxwYXRoIGQ9Ik02IDMxYzEuMS0zLjguNS03LjMuNS0xMWExMy41IDEzLjUgMCAwIDEgMjcgMGMwIDMuNy4zIDYuNy0uMyAxMC44Ii8+CjxwYXRoIGQ9Ik05IDM2YzItNS44IDItOC44IDItMTZhOSA5IDAgMCAxIDE4IDBjLjEgNS40LjIgMTEtLjkgMTYuMyIvPgo8cGF0aCBkPSJNMTMuNiAzOWMxLjMtNC4zIDEuOC03LjkgMS45LTExLjNtMC01VjIwYTQuNSA0LjUgMCAwIDEgOSAwYzAgNi40LjIgMTMtMiAyMCIvPgo8cGF0aCBkPSJNMjAgMjBjMCA1LjIuNCAxNC0yIDIxIi8+CjwvZz48L3N2Zz4K" alt=""><span data-zh="返回团队">Back to the team</span></a>
+ <a class="brand" href="index.html#team" target="_blank" rel="noopener"><img width="30" height="34" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY2MjJmIiBzdHJva2Utd2lkdGg9IjIuNjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxnIHRyYW5zZm9ybT0icm90YXRlKDI0IDIwIDIxKSI+CjxwYXRoIGQ9Ik0yIDIzdi0zQTE4IDE4IDAgMCAxIDI5IDQuNE0zMy40IDhhMTcuOSAxNy45IDAgMCAxIDQuNiAxMnY0Ii8+CjxwYXRoIGQ9Ik02IDMxYzEuMS0zLjguNS03LjMuNS0xMWExMy41IDEzLjUgMCAwIDEgMjcgMGMwIDMuNy4zIDYuNy0uMyAxMC44Ii8+CjxwYXRoIGQ9Ik05IDM2YzItNS44IDItOC44IDItMTZhOSA5IDAgMCAxIDE4IDBjLjEgNS40LjIgMTEtLjkgMTYuMyIvPgo8cGF0aCBkPSJNMTMuNiAzOWMxLjMtNC4zIDEuOC03LjkgMS45LTExLjNtMC01VjIwYTQuNSA0LjUgMCAwIDEgOSAwYzAgNi40LjIgMTMtMiAyMCIvPgo8cGF0aCBkPSJNMjAgMjBjMCA1LjIuNCAxNC0yIDIxIi8+CjwvZz48L3N2Zz4K" alt=""><span data-zh="返回团队">Back to the team</span></a>
  <a href="#top" data-zh="回到顶部">Back to top</a>
 </footer>
 <dialog aria-labelledby="caption"><form method="dialog"><span id="caption"></span><button id="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button></form><img id="zoom" alt=""></dialog>
