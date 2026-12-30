@@ -89,7 +89,6 @@ h2{font-size:clamp(2.9rem,5.15vw,6.8rem);line-height:1.05;margin:.37em 0 .73em -
 .media-view{display:block;width:100%;height:100%;position:relative}
 .media-view img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:transform .6s}
 .media-view[data-video=signals] img{object-fit:contain;background:#08131b}
-.media-view[data-video=sketch] img{object-fit:contain;background:#131313}
 .media-view:hover img{transform:scale(1.025)}
 .media-view:focus-visible{outline-offset:-4px}
 .view-play{position:absolute;inset:0;margin:auto;width:68px;height:68px;display:grid;place-items:center;background:#fffe;backdrop-filter:blur(10px);color:#0b0b0b;border-radius:50%;transition:transform .2s}
@@ -122,7 +121,7 @@ footer a:last-child{color:var(--muted)}
 body:has(dialog[open]){overflow:hidden}
 .screen-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px}
 h3{font-size:1.05rem;letter-spacing:-.02em}
-#player video,#drawing{max-height:65dvh;max-width:100%;width:auto;margin:auto;background:#000;object-fit:contain}
+#player video,#probe-photo{max-height:65dvh;max-width:100%;width:auto;margin:auto;background:#000;object-fit:contain}
 #player video{min-width:min(88vw,395px)}
 #player.wide video{width:min(85vw,1000px);aspect-ratio:16/9}
 #caption{padding:16px 20px;font-size:.95rem;max-width:420px}
@@ -720,20 +719,68 @@ nav a{white-space:nowrap}
 #paper summary{cursor:pointer;width:fit-content;color:#ccc;font-size:.94rem}
 #paper details[open] summary{color:#ff814e}
 #paper pre{font:400 .79rem/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 18px;background:#191919;border-left:2px solid var(--orange);color:#ddd;user-select:all}
-@media(min-width:851px) and (max-width:1260px){
- #mast nav{gap:clamp(10px,calc(5vw - 33px),23px);font-size:clamp(.81rem,1.33vw,.94rem)}
+@media(min-width:851px) and (max-width:1350px){
+ #mast nav{gap:clamp(10px,calc(5vw - 35px),26px);font-size:clamp(.81rem,1.33vw,.94rem)}
  #mast .bar{gap:12px;padding-inline:3%}
  #mast .tools{min-width:0;gap:8px}
 }
-@media(min-width:851px) and (max-width:955px){
+@media(min-width:851px) and (max-width:985px){
+ #mast .bar{padding-inline:2%;gap:8px}
  #mast .brand img{width:23px} #mast .brand{font-size:.98rem;gap:6px}
  #mast .home-link{border:0;min-width:28px}
+ #mast #language{min-width:36px}
+ #mast #language svg{display:none}
 }
 @media(max-width:740px){
  #paper .section-in{grid-template-columns:1fr;gap:24px}
  #paper .paper-cover{width:min(78%,265px);justify-self:center}
  #paper .rx-foot{gap:16px 20px} #paper .rx-foot a{font-size:.92rem}
  #paper h2{font-size:clamp(1.95rem,7.35vw,2.75rem);letter-spacing:-.046em}
+}
+</style>
+<style id="hardware-style">
+#setup .section-in{padding-top:calc(var(--bar) + clamp(24px,3.5vw,66px))}
+#setup .lab{grid-template-columns:minmax(0,1.44fr) minmax(0,1fr)}
+#setup .lab-topics{order:initial}
+#setup .lab-media{width:100%;aspect-ratio:1.55}
+#setup .probe-frame{background:#eef3f6;cursor:zoom-in}
+#setup .probe-frame img{object-position:center;object-fit:contain;transform:none}
+#setup .probe-frame:is([data-detail=markers],[data-detail=ur7e]){background:#141414}
+#setup .probe-frame[data-detail=ur7e] img{object-fit:cover}
+#setup .probe-frame .duration{display:flex;align-items:center;gap:7px;line-height:1.6}
+#setup .probe-frame:hover .duration{background:#000}
+#setup .probe-frame svg{width:1em;height:1em}
+.probe-labels{position:absolute;inset:0;pointer-events:none;color:#21354a;font-weight:700;font-size:clamp(.8rem,1.1vw,1.2rem);line-height:1.2}
+.probe-labels span{position:absolute;display:flex;align-items:center;gap:7px;transform:translateY(-50%);white-space:nowrap}
+.probe-labels span:after{content:"";height:1px;background:#627589;flex:1}
+.probe-labels span:nth-child(odd){left:6%}
+.probe-labels span:nth-child(even){right:6%;flex-direction:row-reverse}
+.probe-labels span:nth-child(1){top:9%;right:54%}
+.probe-labels span:nth-child(2){top:18%;left:54%}
+.probe-labels span:nth-child(3){top:48%;right:62%}
+.probe-labels span:nth-child(4){top:77%;left:54%}
+.probe-tabs{display:flex;justify-content:space-between;align-items:stretch;gap:6px;border-bottom:1px solid var(--line)}
+.probe-tabs button{display:block;position:relative;min-height:48px;padding:15px 0;color:#aaa;font-size:clamp(.94rem,1.16vw,1.22rem);letter-spacing:-.02em;font-weight:700}
+.probe-tabs button:hover,.probe-tabs button[aria-pressed=true]{color:#fff}
+.probe-tabs button[aria-pressed=true]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--orange)}
+#player.with-photo{width:min(92vw,1100px);max-width:92vw}
+#player.with-photo #probe-photo{width:100%;height:clamp(170px,calc(88dvh - 155px),78dvh);background:#eef3f6}
+#player.with-photo #caption{max-width:none}
+#player.with-photo:is([data-detail=markers],[data-detail=ur7e]) #probe-photo{background:#0a0a0a;height:auto;max-height:68dvh}
+#player.with-photo[data-detail=exploded] #probe-photo{max-height:78dvh}
+@media(max-width:1050px){
+ #setup .lab{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ #setup .topic button{padding:18px 0}
+}
+@media(max-width:850px){
+ #setup .lab{grid-template-columns:minmax(0,1fr);gap:24px}
+ #setup .lab-media{border-radius:13px}
+ #setup .topic button{padding:16px 0}
+ #setup .topic p{padding-bottom:19px;max-width:none}
+ #setup .probe-frame .duration{right:10px;bottom:10px;padding:4px 7px;font-size:.67rem}
+ .probe-tabs button{font-size:clamp(.8rem,3.5vw,1rem);padding:12px 0}
+ .probe-labels{font-size:clamp(.67rem,3vw,.96rem)}
+ #player.with-photo #probe-photo{height:auto;max-height:68dvh}
 }
 </style>
 </head>
@@ -752,7 +799,7 @@ nav a{white-space:nowrap}
   <nav id="navigation" aria-label="Project">
    <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
    <a href="#film" data-zh="短片">Film</a>
-   <a href="#setup" data-zh="实验装置">Setup</a>
+   <a href="#setup" data-zh="硬件与实验装置">Hardware &amp; Setup</a>
    <a href="#experiments" data-zh="实验与结果">Experiments &amp; Results</a>
    <a href="#paper" data-zh="论文">Paper</a>
    <a href="#team" data-zh="团队">Team</a>
@@ -805,31 +852,43 @@ nav a{white-space:nowrap}
  </section>
  <section id="setup" class="section">
   <div class="section-in">
-   <div class="kicker" data-zh="实验装置">Experimental setup</div>
-   <h2 data-zh="一次按压如何变成图像？">From a press to an image<span>.</span></h2>
+   <div class="kicker" data-zh="硬件与实验装置">Hardware &amp; Setup</div>
+   <h2 data-zh="按压如何变成图像？">From a press to an image<span>.</span></h2>
    <div class="lab">
-    <div class="lab-media">
-     <button class="media-view active" data-video="press" aria-label="Watch the robot press into the foam">
-      <img src="media/lab.jpg" loading="lazy" alt="Robot arm with a blue fingertip sensor pressing into white foam">
-      <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">01:04</span>
-     </button>
-     <button class="media-view" data-video="sketch" aria-label="Enlarge the sensor sketch" hidden>
-      <img src="media/sketch.webp" loading="lazy" alt="Hand-drawn sketch of the sensor on a tablet">
-      <span class="duration" data-zh="放大">Enlarge</span>
-     </button>
-     <button class="media-view" data-video="signals" aria-label="Watch simulated signal playback" hidden>
-      <img src="media/signals-poster.jpg" loading="lazy" alt="Simulated marker displacement and reference signal dashboard">
-      <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">00:15</span>
-     </button>
+    <div class="lab-visual">
+     <div class="lab-media">
+      <button type="button" class="media-view probe-frame active" data-detail="assembly" aria-label="Enlarge the probe assembly">
+       <img id="probe-image" src="media/hardware/assembly.png" alt="Assembled probe with a gel pad above a camera supported by four spacers" loading="lazy">
+       <span class="probe-labels" aria-hidden="true" hidden>
+        <span data-zh="硅胶">Gel</span><span data-zh="亚克力">Acrylic</span>
+        <span data-zh="支撑柱">Spacer</span><span data-zh="相机">Camera</span>
+       </span>
+       <span class="duration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg><span data-zh="放大">Enlarge</span></span>
+      </button>
+      <button class="media-view" data-video="press" aria-label="Watch the robot press into the foam" hidden>
+       <img src="media/lab.jpg" loading="lazy" alt="Robot arm with a blue fingertip sensor pressing into white foam">
+       <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">01:04</span>
+      </button>
+      <button class="media-view" data-video="signals" aria-label="Watch simulated signal playback" hidden>
+       <img src="media/signals-poster.jpg" loading="lazy" alt="Simulated marker displacement and reference signal dashboard">
+       <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">00:15</span>
+      </button>
+     </div>
+     <div class="probe-tabs" role="group" aria-label="Hardware views">
+      <button type="button" data-part="assembly" aria-pressed="true" data-zh="装配图">Assembly</button>
+      <button type="button" data-part="exploded" aria-pressed="false" data-zh="爆炸图">Exploded view</button>
+      <button type="button" data-part="markers" aria-pressed="false" data-zh="标记点">Markers</button>
+      <button type="button" data-part="ur7e" aria-pressed="false" data-zh="机械臂安装">UR7e mount</button>
+     </div>
     </div>
     <div class="lab-topics">
      <div class="topic selected">
-      <button aria-expanded="true" aria-controls="capture-copy"><span data-zh="真机按压">Robot in action</span><i></i></button>
-      <p id="capture-copy" data-zh="机器人隔着海绵按压物体，短暂停留后抬起。五种配置使用内部相机图像、标记点位移或力与行程记录。模型看不到外部实拍。">A robot presses an object through foam, pauses and lifts. The five views use the internal camera, marker motion or the force and travel records. The external video is never a model input.</p>
+      <button aria-expanded="true" aria-controls="probe-copy"><span data-zh="探头结构与安装">Probe hardware</span><i></i></button>
+      <p id="probe-copy" data-assembly-zh="探头的接触面是一块厚 5 mm 的硅胶垫，粘在厚 2 mm 的透明亚克力片上。探头压向海绵时，硅胶随之形变。内部相机透过亚克力片，记录标记点的移动。" aria-live="polite" aria-atomic="true">A 5 mm silicone pad sits on a 2 mm acrylic sheet. When the pad presses against the foam, it deforms. A camera looks through the acrylic and records how the markers move.</p>
      </div>
      <div class="topic">
-      <button aria-expanded="false" aria-controls="sensor-copy"><span data-zh="视触觉传感器">Visuotactile sensor</span><i></i></button>
-      <p id="sensor-copy" hidden data-zh="这张手稿记录了传感器的早期设计。接触面受压时，表面标记点会随之移动。内部相机记录这些变化，把接触转化为可供分析的图像。">This early sketch shows the sensor design. As its contact surface deforms, markers on the surface move. An internal camera captures the changing pattern, turning contact into a sequence of images.</p>
+      <button aria-expanded="false" aria-controls="capture-copy"><span data-zh="真机按压">Robot in action</span><i></i></button>
+      <p id="capture-copy" hidden data-zh="物体夹在两层海绵之间。UR7e 机械臂在同一位置按压三次。每次下压后短暂停留，再抬起。模型接收探头内部图像、标记点位移或力与行程记录，外部实拍仅供观看。">The UR7e presses three times at the same spot above an object hidden between two layers of foam. It pauses at the bottom of each press and then lifts. The model receives internal images, marker motion or force and travel records. Only visitors see this footage.</p>
      </div>
      <div class="topic">
       <button aria-expanded="false" aria-controls="signal-copy"><span data-zh="模拟信号回放">Simulated signals</span><i></i></button>
@@ -1006,7 +1065,7 @@ nav a{white-space:nowrap}
 <dialog id="player" aria-labelledby="player-title">
  <div class="screen-top"><h3 id="player-title"></h3><button class="round" id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></div>
  <video id="footage" playsinline muted controls preload="none"></video>
- <img loading="lazy" src="media/sketch.webp" alt="Sensor design sketch" id="drawing" hidden>
+ <img id="probe-photo" alt="" hidden>
  <p id="caption"></p>
 </dialog>
 <section id="overture" role="dialog" aria-modal="true" aria-label="Touch What Matters" hidden>
@@ -1342,8 +1401,30 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
  const media=$('#footage'), player=$('#player'), nav=$('#navigation'), menu=$('#menu');
  const items={
    press:{name:['Lab footage','真机实拍'],cap:['A robot presses a visuotactile sensor into the foam and releases it.','机械臂带动视触觉传感器反复按压海绵。']},
-   sketch:{name:['Sensor sketch','传感器设计手稿'],cap:['An early sketch of the internal camera and sensing surface.','内部相机与接触面的早期设计草图。']},
    signals:{name:['Simulated signals','模拟信号回放'],cap:['Marker displacement is shown in pixels. This simulated sequence is independent of the lab footage.','标记点位移以像素为单位。这段模拟回放与真机实拍相互独立。']}
+ };
+ const frame=$('.probe-frame'), photo=$('#probe-image'), tabs=$('.probe-tabs');
+ const hardware={
+   assembly:{
+     name:['Probe assembly','探头装配图'],
+     alt:['CAD view of the gel pad, acrylic sheet and camera in the assembled probe','探头装配图，展示硅胶垫、亚克力片和相机的相对位置'],
+     cap:['The model shows the gel facing up. On the robot, it faces down toward the foam.','装配图中硅胶面朝上。安装到机械臂后，硅胶面朝下，正对海绵。']
+   },
+   exploded:{
+     name:['Exploded view','探头爆炸图'],
+     alt:['Gel, acrylic, base, four spacers and camera separated along the optical axis','硅胶、亚克力片、底座、四根支撑柱和相机沿光轴分开排列'],
+     cap:['Four 35 mm spacers hold the camera plate parallel to the base. The lens lines up with the 20 × 32 mm opening so the camera can see the markers through the acrylic.','四根长 35 mm 的支撑柱让相机安装板与底座保持平行。镜头对准底座上 20 × 32 mm 的开口，透过亚克力片拍摄标记点。']
+   },
+   markers:{
+     name:['Silicone pad and markers','硅胶垫与标记点'],
+     alt:['Twenty-four dark dots printed on a white silicone pad in four rows of six','实物硅胶垫上的深色标记点，共 4 行，每行 6 个'],
+     cap:['We screen-printed 24 dark dots on the silicone in four rows of six, then added a white coating for contrast. Tracking each dot from its resting position gives us a map of the deformation.','我们先在硅胶上丝印 4 行 6 列共 24 个深色标记点，再涂上白色衬层以增强对比度。记录每个点相对静止位置的移动，就能画出接触面的形变分布。']
+   },
+   ur7e:{
+     name:['Probe on the UR7e','UR7e 末端安装'],
+     alt:['Blue probe mounted below the wrist of a UR7e robot arm','蓝色探头通过转接支架固定在 UR7e 机械臂腕部下方'],
+     cap:['An adapter secures the probe to the wrist flange of the UR7e. The silicone pad faces down toward the foam, so the arm can lower the probe, hold it in place and lift it clear.','转接支架把探头固定在 UR7e 机械臂的腕部法兰上。硅胶接触面朝下、正对海绵，机械臂带动探头完成下压、保持和抬起。']
+   }
  };
  let language=0, previous='';
  try{language=localStorage.getItem('twm-lang')==='zh'?1:0}catch{}
@@ -1353,6 +1434,20 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
    label($('#motion'),window.touchScene.isPaused()?tr('Play animation','播放动画'):tr('Pause animation','暂停动画'));
    label($('#restart'),tr('Replay intro','重播开场'));
  }
+ function selectPart(key){
+   const item=hardware[key];
+   if(frame.dataset.detail!==key){
+     frame.dataset.detail=key;
+     photo.src='media/hardware/'+key+'.png';
+   }
+   photo.alt=item.alt[language];
+   label(frame,tr('Enlarge ','放大')+item.name[language]);
+   $('.probe-labels').hidden=key!=='exploded';
+   all('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===key)));
+   $('#probe-copy').textContent=key==='assembly'?assemblyText[language]:item.cap[language];
+ }
+ const assemblyText=[$('#probe-copy').textContent,$('#probe-copy').dataset.assemblyZh];
+ all('[data-part]').forEach(b=>b.onclick=()=>selectPart(b.dataset.part));
  function translate(){
    document.documentElement.lang=language?'zh-CN':'en';
    labels.forEach(([el,en,zh])=>{if(language)el.textContent=zh;else el.innerHTML=en});
@@ -1365,10 +1460,12 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
    label($('#film-start'),tr('Play project film','播放项目短片'));
    for(const el of [$('#film'),$('#project-film')])el.setAttribute('aria-label',tr('Project film','项目短片'));
    playbackLabels();
-   all('[data-video]').forEach(el=>label(el,(el.dataset.video==='sketch'?tr('Enlarge ','放大'):tr('Play ','播放'))+items[el.dataset.video].name[language]));
-   const alt=[['Robot arm with a blue sensor pressing into white foam','装有蓝色传感器的机械臂按压白色海绵'],['Early sensor sketch','传感器设计手稿'],['Simulated marker displacement and reference signals','标记点位移和参考信号的模拟回放'],['A gear between two layers of foam','夹在两层海绵之间的齿轮']];
-   all('.media-view img,figure img').forEach((img,i)=>img.alt=alt[i][language]);
-   $('#drawing').alt=alt[1][language];
+   tabs.setAttribute('aria-label',tr('Hardware views','硬件视图'));
+   selectPart(frame.dataset.detail);
+   all('[data-video]').forEach(el=>label(el,tr('Play ','播放')+items[el.dataset.video].name[language]));
+   $('[data-video=press] img').alt=tr('A robot arm pressing a blue probe into white foam','机械臂带动蓝色探头按压白色海绵');
+   $('[data-video=signals] img').alt=tr('Simulated marker displacement and reference signals','标记点位移和参考信号的模拟回放');
+   $('figure img[src="media/layers.svg"]').alt=tr('A gear between two layers of foam','夹在两层海绵之间的齿轮');
    window.touchScene.resize();
  }
  $('#language').addEventListener('click',()=>{
@@ -1411,16 +1508,25 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
        entry.querySelector('button').setAttribute('aria-expanded',String(i===j));
        entry.querySelector('p').hidden=i!==j;
        views[j].hidden=i!==j;
+       if(views[j]===frame)tabs.hidden=i!==j;
        views[j].classList.toggle('active',i===j);
      });
    };
  });
  function open(kind){
-   const still=kind==='sketch';
-   $('#player-title').textContent=items[kind].name[language];
-   $('#caption').textContent=items[kind].cap[language];
+   const still=!kind;
+   const item=still?hardware[frame.dataset.detail]:items[kind];
+   $('#player-title').textContent=item.name[language];
+   $('#caption').textContent=item.cap[language];
    media.hidden=still;
-   $('#drawing').hidden=!still;
+   const enlarged=$('#probe-photo');
+   enlarged.hidden=!still;
+   if(still){
+     enlarged.src=photo.src;
+     enlarged.alt=photo.alt;
+     player.dataset.detail=frame.dataset.detail;
+   }
+   player.classList.toggle('with-photo',still);
    player.classList.toggle('wide',kind==='signals');
    player.showModal();
    if(!still){
