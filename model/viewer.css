@@ -1,7 +1,7 @@
 /* Scope the explorer to the model study. */
 #model-inputs{--hot:#ff7848;--soft:#bcbcbf;--stroke:#343436;scroll-margin-top:calc(var(--bar) + 12px);margin:15px 0 clamp(52px,6vw,108px);font-variant-numeric:tabular-nums}
-#model-inputs h3{font-size:clamp(2rem,3.6vw,4.2rem);letter-spacing:-.045em;line-height:1.16}
-#model-inputs h3:lang(zh-CN){letter-spacing:-.025em}
+#model-inputs h3{font-size:var(--chapter-title,clamp(1.625rem,2.72vw,3rem));letter-spacing:-.043em;line-height:1.16;text-wrap:balance}
+#model-inputs h3:lang(zh-CN){letter-spacing:-.025em;line-height:1.28}
 .mi-intro{font-size:clamp(1rem,1.23vw,1.3rem);color:#c3c3c4;margin:12px 0 23px;max-width:76ch}
 .mi-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--stroke)}
 .mi-tabs button{color:var(--soft);padding:13px 3px 14px;font-weight:700;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(.92rem,1.25vw,1.28rem);line-height:1.18}
@@ -82,7 +82,6 @@
 .mi-zoom button{color:var(--hot);padding:6px}
 .mi-zoom canvas,.mi-zoom img{display:block;width:100%;height:auto;max-height:75dvh;object-fit:contain;margin:auto}
 @media(max-width:740px){
- #model-inputs h3{font-size:clamp(1.5rem,6.5vw,2rem);text-wrap:balance}
  .mi-screen[data-mode="1"]{grid-template-columns:minmax(0,1fr)}
  .mi-screen[data-mode="1"] .mi-plane>*{max-height:28vh}
  .mi-screen[data-mode="1"] .mi-cell{padding:13px}
