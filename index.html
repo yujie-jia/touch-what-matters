@@ -582,11 +582,41 @@ nav a{white-space:nowrap}
 #results .rx-desc{font-size:1rem;max-width:87ch;line-height:1.6;margin:9px 0}
 #model-inputs .rx-foot{margin-top:15px}
 #results .rx-control{color:#bcbcbf}
-#results td:nth-child(2){font-weight:700}
+#results .model-scores td:nth-child(2){font-weight:700}
+#results .model-scores td:last-child,#results .model-scores th[scope=col]:last-child{color:#ff895f;font-weight:700}
+#results .model-scores td:last-child small{width:5.2em}
+#results .rx-control:last-child td:last-child{color:inherit}
+#results .rank-breakdown{border-block:1px solid #333;margin:23px 0 18px}
+#results .rank-breakdown summary{padding:17px 0;display:flex;align-items:center;justify-content:space-between;list-style:none;gap:16px;font-size:clamp(1rem,1.33vw,1.4rem);font-weight:700;cursor:pointer}
+#results .rank-breakdown summary::-webkit-details-marker{display:none}
+#results .rank-breakdown summary:after{content:"+";font-size:1.45em;font-weight:400;line-height:1;color:var(--hot)}
+#results .rank-breakdown[open] summary:after{content:"−"}
+#results .rank-breakdown summary:hover{color:var(--hot)}
+#results .rank-breakdown table{margin:15px 0}
+#results .rank-breakdown :is(th,td){padding:10px 8px;font-size:clamp(.93rem,1.18vw,1.2rem)}
+#results .rank-breakdown td:last-child{font-weight:700}
+#results .rank-breakdown .rx-foot{margin:18px 0 24px}
+#results .rank-breakdown th:first-child{width:22%}
+#results :is(th,td):first-child{padding-left:0}
+#results :is(th,td):last-child{padding-right:0}
+#results td{white-space:nowrap}
+@media(min-width:741px) and (max-width:1100px){
+ #results small,#results .model-scores td:last-child small{display:block;width:auto;margin-top:4px}
+ #results .model-scores thead th:last-child{width:21%}
+ #results th,#results td{padding:13px 8px}
+}
+@media(min-width:1101px) and (max-width:1220px){
+ #results th,#results td{padding:14px 7px}
+}
 @media(max-width:740px){
- #results th,#results td{font-size:clamp(.75rem,3.4vw,.92rem);padding:12px 4px}
+ #results th,#results td{font-size:clamp(.7rem,3.35vw,.92rem);padding:12px 2px}
+ #results .rank-breakdown :is(th,td){padding:10px 2px;font-size:clamp(.74rem,3.4vw,.92rem)}
+ #results .model-scores thead th:last-child{width:23%;font-size:clamp(.68rem,3.15vw,.9rem);text-wrap:balance}
+ #results .model-scores td:last-child small{width:auto}
+ #results .model-scores thead th:last-child:lang(zh-CN){text-wrap:nowrap}
+ #results .rank-breakdown .rx-foot a{font-size:.88rem}
  #results table{table-layout:fixed}
- #results th:first-child{width:36%;overflow-wrap:anywhere}
+ #results th:first-child{width:24%;overflow-wrap:anywhere}
  #results small,#results th[scope=row] b{display:block;width:auto}
  #results small{font-size:.73rem;margin-top:2px}
  #results .rx-desc{font-size:.85rem}
@@ -646,6 +676,14 @@ nav a{white-space:nowrap}
 #human-results thead th{font-weight:400;color:#bdbdc0;font-size:.92em}
 #human-results tbody td:last-child{color:var(--orange);font-weight:700;font-size:clamp(1.2rem,2vw,2rem)}
 #human-results tbody td{white-space:nowrap}
+#human-results .expected{background:#ff622f0e}
+#human-results .expected th{color:#ff895f}
+#human-results .weighted-note{color:#e6e6e6}
+@media(max-width:425px){
+ #human-results th:nth-child(2){width:29%}
+ #human-results td:last-child{width:29%}
+ #human-results .expected th{text-wrap:balance}
+}
 #human-results .study-note{max-width:80ch}
 .human-link{display:inline-block;color:var(--orange);margin-top:16px}
 .human-link:hover{text-decoration:underline}
@@ -948,7 +986,7 @@ nav a{white-space:nowrap}
      </ul>
     <div class="study-answer">
      <div><h3 data-zh="作答示例与评分">Example response and scoring</h3>
-      <p data-zh="Top-1 统计首选命中的题目比例，Top-3 统计前三项中包含正确物品的题目比例。示例中的百分比只表示三项之间的相对信心。">Top-1 counts the fraction of trials where the first choice is correct. Top-3 counts the fraction where any of the three choices is correct. The example percentages show relative confidence among those choices alone.</p>
+      <p data-zh="假设正确物体是 A。示例把 72% 分给 C、21% 分给 A、7% 分给 B，因此 Top-1 未命中，Top-2 和 Top-3 都命中。这一题贡献 0.21 个期望命中。">Suppose A is correct. The example assigns 72% to C, 21% to A and 7% to B. The first choice misses, but both Top-2 and Top-3 count a hit. The 21% assigned to A contributes 0.21 expected hits.</p>
      </div>
      <div class="study-bars">
       <div>C<i style="--share:72%"></i>72%</div>
@@ -966,14 +1004,16 @@ nav a{white-space:nowrap}
      <h2 id="human-score-title" data-zh="14 件物体中，8 件首选正确">Eight correct first choices out of fourteen</h2>
      <p class="study-note" data-zh="1 名受试者 · 14 道触觉辨认题 · 14 件候选物">1 participant · 14 touch trials · 14 candidate objects</p>
      <table aria-labelledby="human-score-title">
-      <thead><tr><th scope="col" data-zh="指标">Metric</th><th scope="col" data-zh="命中数 / 总题数">Hits / trials</th><th scope="col" data-zh="正确率">Accuracy</th></tr></thead>
+      <thead><tr><th scope="col" data-zh="指标">Metric</th><th scope="col" data-zh="命中数 / 题数">Hits / trials</th><th scope="col" data-zh="正确率">Accuracy</th></tr></thead>
       <tbody>
        <tr><th scope="row" data-zh="Top-1 首选">Top-1</th><td>8 / 14</td><td>57.14%</td></tr>
        <tr><th scope="row" data-zh="Top-2 前两项">Top-2</th><td>10 / 14</td><td>71.43%</td></tr>
        <tr><th scope="row" data-zh="Top-3 前三项">Top-3</th><td>10 / 14</td><td>71.43%</td></tr>
+       <tr class="expected"><th scope="row" data-zh="期望正确率">Expected accuracy</th><td>6.70 / 14</td><td>47.86%</td></tr>
       </tbody>
      </table>
-     <p class="study-note" data-zh="8 题首选正确，另有 2 题第二位正确。结果来自 1 名受试者，接触方式和模型不同。按原记录合并重复项、未列项计零，正确物体获得的平均权重为 47.86%。">Eight correct first choices and two more second choices. This is a single participant with a different contact protocol. The published mean weight on the answer was 47.86%, counting unlisted objects as zero and combining duplicate entries.</p>
+     <p class="study-note weighted-note" data-zh="期望正确率是每题分给正确物体的百分比的平均值。8 道首选正确的题贡献了 6.20 个期望命中，另有 2 道题把正确物体排在第二位，贡献 0.50。合计 6.70 ÷ 14 = 47.86%。">Expected accuracy is the average percentage assigned to the correct object. The eight correct first choices contributed 6.20 expected hits. Two correct second choices added 0.50, giving 6.70 ÷ 14 = 47.86%.</p>
+     <p class="study-note" data-zh="未列出的物体按 0% 计。重复选项的权重相加，排名命中只计一次。这名受试者可以主动改变触摸位置和次数，模型使用固定记录。">Unlisted objects receive 0%. Repeated entries count once for rank, with their weights added. This participant could change where and how often to touch. The model received fixed recordings.</p>
    </article>
    <article id="model-experiments" aria-labelledby="model-label">
     <div class="kicker" id="model-label" data-zh="03　模型实验">03　Model experiments</div>
@@ -992,14 +1032,39 @@ nav a{white-space:nowrap}
    </article>
    <article id="results" aria-labelledby="model-results"><div class="result-content">
     <div class="kicker" id="model-results" data-zh="04　模型实验结果">04　Model experiments results</div>
-    <h2 data-zh="首选集中在少数物体上">First choices clustered on a few objects</h2><p class="lede" data-zh="主配置 R3 在 42 题中有 35 次首选纸巾，首选命中 3/42（7.14%），与均匀随机基准相同。R5 融合的 Top-3 最高，为 13/42（30.95%），首选也只命中 3 题。">R3 put pocket tissues first in 35 of 42 trials. Its Top-1 score was 3/42 (7.14%), the uniform baseline. Fusion had the highest Top-3 score, 13/42 (30.95%), and 3/42 correct first choices.</p><p class="rx-desc" data-zh="gpt-6.3-astra · 每组 14 件物体 × 3 轮 · 共 252 题 · 无效或缺失 1 题">gpt-6.3-astra · 14 objects × 3 runs per view · 252 trials · 1 invalid or missing</p><table><thead><tr><th scope="col" data-zh="输入">Input</th><th scope="col">Top-1</th><th scope="col">Top-2</th><th scope="col">Top-3</th></tr></thead><tbody><tr class=""><th scope="row"><b>R1</b><span data-zh="原始图像">Camera</span></th><td>7.14% <small>3/42</small></td><td>11.90% <small>5/42</small></td><td>21.43% <small>9/42</small></td></tr>
-<tr class=""><th scope="row"><b>R2</b><span data-zh="空间位移">Spatial</span></th><td>7.14% <small>3/42</small></td><td>11.90% <small>5/42</small></td><td>21.43% <small>9/42</small></td></tr>
-<tr class="rx-primary"><th scope="row"><b>R3</b><span data-zh="时空位移">Motion</span></th><td>7.14% <small>3/42</small></td><td>19.05% <small>8/42</small></td><td>23.81% <small>10/42</small></td></tr>
-<tr class=""><th scope="row"><b>R4</b><span data-zh="力与行程">Force</span></th><td>4.76% <small>2/42</small></td><td>11.90% <small>5/42</small></td><td>16.67% <small>7/42</small></td></tr>
-<tr class=""><th scope="row"><b>R5</b><span data-zh="融合">Fusion</span></th><td>7.14% <small>3/42</small></td><td>16.67% <small>7/42</small></td><td>30.95% <small>13/42</small></td></tr>
-<tr class="rx-control"><th scope="row"><b>L0</b><span data-zh="纯语言">Text only</span></th><td>7.14% <small>3/42</small></td><td>9.52% <small>4/42</small></td><td>21.43% <small>9/42</small></td></tr>
-<tr class="rx-control"><th scope="row" data-zh="均匀随机">Uniform guess</th><td>7.14% <small>1/14</small></td><td>14.29% <small>2/14</small></td><td>21.43% <small>3/14</small></td></tr></tbody></table><p class="rx-desc" data-zh="Top-1 为主要指标。三轮测评复用相同按压记录。各组差异包含版式和图片数量的影响，结果仅适用于这 14 件实物及其当前摆放。">Top-1 is the primary score. The three runs reuse each recording. Differences describe this set of 14 placements and include changes in layout and image count.</p>
-<div class="rx-foot"><a href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener" data-zh="论文 PDF">Paper PDF</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile" data-zh="GitHub 源码" target="_blank" rel="noopener">GitHub code</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip" data-zh="下载复算包" target="_blank" rel="noopener">Reproduce scores</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/results" data-zh="逐题结果" target="_blank" rel="noopener">Trial records</a></div></div></article>
+    <h2 id="model-score-title" data-zh="首选集中在少数物体上">First choices clustered on a few objects</h2>
+    <p class="lede" data-zh="R3 在 42 题中有 35 次首选纸巾。R3 和 R5 都有 3 题首选正确，但正确物体排在第三位时，R5 累计获得 1.26 个期望命中，R3 为 0.45。综合三个位次，R5 的期望正确率是 9.36%，R3 为 8.26%。">R3 chose tissues first in 35 of 42 trials. R3 and R5 each had three correct first choices. Correct third choices contributed 1.26 expected hits to R5 and 0.45 to R3. Across all ranks, expected accuracy was 9.36% for R5 and 8.26% for R3.</p>
+    <p class="rx-desc" data-zh="gpt-6.3-astra · 每组 14 件物体 × 3 轮 · 共 252 题 · R5 有 1 题作答无效">gpt-6.3-astra · 14 objects × 3 runs per view · 252 trials · 1 invalid R5 response</p>
+    <table class="model-scores" aria-labelledby="model-score-title" aria-describedby="expected-note"><thead><tr><th scope="col" data-zh="输入">Input</th><th scope="col">Top-1</th><th scope="col">Top-2</th><th scope="col">Top-3</th><th scope="col" data-zh="期望正确率">Expected accuracy</th></tr></thead>
+    <tbody>
+<tr class=""><th scope="row"><b>R1</b><span data-zh="原始图像">Camera</span></th><td>7.14% <small>3/42</small></td><td>11.90% <small>5/42</small></td><td>21.43% <small>9/42</small></td><td>6.90% <small>2.90/42</small></td></tr>
+<tr class=""><th scope="row"><b>R2</b><span data-zh="空间位移">Spatial</span></th><td>7.14% <small>3/42</small></td><td>11.90% <small>5/42</small></td><td>21.43% <small>9/42</small></td><td>6.86% <small>2.88/42</small></td></tr>
+<tr class="rx-primary"><th scope="row"><b>R3</b><span data-zh="时空位移">Motion</span></th><td>7.14% <small>3/42</small></td><td>19.05% <small>8/42</small></td><td>23.81% <small>10/42</small></td><td>8.26% <small>3.47/42</small></td></tr>
+<tr class=""><th scope="row"><b>R4</b><span data-zh="力与行程">Force</span></th><td>4.76% <small>2/42</small></td><td>11.90% <small>5/42</small></td><td>16.67% <small>7/42</small></td><td>5.50% <small>2.31/42</small></td></tr>
+<tr class=""><th scope="row"><b>R5</b><span data-zh="融合">Fusion</span></th><td>7.14% <small>3/42</small></td><td>16.67% <small>7/42</small></td><td>30.95% <small>13/42</small></td><td>9.36% <small>3.93/42</small></td></tr>
+<tr class="rx-control"><th scope="row"><b>L0</b><span data-zh="纯语言">Text only</span></th><td>7.14% <small>3/42</small></td><td>9.52% <small>4/42</small></td><td>21.43% <small>9/42</small></td><td>7.14% <small>3.00/42</small></td></tr>
+<tr class="rx-control"><th scope="row" data-zh="均匀随机">Uniform guess</th><td>7.14% <small>1/14</small></td><td>14.29% <small>2/14</small></td><td>21.43% <small>3/14</small></td><td>7.14% <small>1/14</small></td></tr>
+    </tbody></table>
+    <p class="rx-desc" id="expected-note" data-zh="每题将 100% 分给三个候选项。期望正确率取正确物体所获百分比的平均值。正确物体未入选或作答无效时按 0% 计，全部 42 题都计入。末列小字为期望命中数 / 题数。">Each response splits 100% among three choices. Expected accuracy averages the share assigned to the correct object over all 42 trials. An omitted answer or an invalid response earns 0%. The last column also shows expected hits divided by trials.</p>
+    <details class="rank-breakdown">
+     <summary><span id="rank-title" data-zh="各位次对期望命中数的贡献">Expected hits by rank</span></summary>
+     <p class="rx-desc" data-zh="每题只计入正确物体所在的那一列。例如，若它排在第二位且获得 35%，就在第二位一列加 0.35。三列相加后除以 42，得到上表的期望正确率。">Each trial contributes to just one column. A correct object ranked second with 35% adds 0.35 under “Second”. Add the three contributions and divide by 42 to get the expected accuracy above.</p>
+     <table aria-labelledby="rank-title">
+      <thead><tr><th scope="col" data-zh="输入">Input</th><th scope="col" data-zh="第一位">First</th><th scope="col" data-zh="第二位">Second</th><th scope="col" data-zh="第三位">Third</th><th scope="col" data-zh="合计">Total</th></tr></thead>
+      <tbody>
+       <tr><th scope="row">R1</th><td>1.39</td><td>0.60</td><td>0.91</td><td>2.90</td></tr>
+       <tr><th scope="row">R2</th><td>1.35</td><td>0.64</td><td>0.89</td><td>2.88</td></tr>
+       <tr><th scope="row">R3</th><td>1.40</td><td>1.62</td><td>0.45</td><td>3.47</td></tr>
+       <tr><th scope="row">R4</th><td>0.88</td><td>0.98</td><td>0.45</td><td>2.31</td></tr>
+       <tr><th scope="row">R5</th><td>1.35</td><td>1.32</td><td>1.26</td><td>3.93</td></tr>
+       <tr><th scope="row">L0</th><td>1.02</td><td>0.33</td><td>1.65</td><td>3.00</td></tr>
+      </tbody>
+     </table>
+     <p class="rx-desc" data-zh="卤蛋对结果影响很大。R5 在卤蛋的三轮中给正确答案分配了 42%、23% 和 23%，合计 0.88 个期望命中，R3 三轮均为零。仅看其余 13 件物体，R5 为 3.05/39（7.82%），R3 为 3.47/39（8.90%）。这项补充分析说明结果会受个别物体影响。">The egg accounted for 0.88 expected hits in R5 (42%, 23% and 23%) and zero in R3. Across the other 13 objects, R5 scored 3.05/39 (7.82%) and R3 scored 3.47/39 (8.90%). This exploratory check shows how much one object can affect the comparison.</p>
+     <div class="rx-foot"><a href="model/expected-accuracy.csv" data-zh="下载人工与模型的分项统计 CSV" target="_blank" rel="noopener">Human and model scores by rank (CSV)</a></div>
+    </details>
+    <p class="rx-desc" data-zh="Top-1 是主要指标。期望正确率是补充指标，反映前三项内部的相对信心。三轮复用同一批按压，结果仅适用于这 14 件实物及其摆放，也受图片数量和版式影响。">Top-1 remains the primary metric. Expected accuracy summarizes relative confidence among the three choices. All runs reuse the same recordings. The results reflect these 14 placements, image counts and layouts.</p>
+    <div class="rx-foot"><a href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener" data-zh="论文 PDF">Paper PDF</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile" data-zh="GitHub 源码" target="_blank" rel="noopener">GitHub code</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip" data-zh="下载复算包" target="_blank" rel="noopener">Reproduce scores</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/results" data-zh="逐题结果" target="_blank" rel="noopener">Trial records</a></div></div></article>
   </div>
  </section>
  <section id="paper" class="section" aria-labelledby="paper-title">
