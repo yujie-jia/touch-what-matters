@@ -72,10 +72,10 @@ h2{font-size:clamp(2rem,3.55vw,4.25rem);line-height:1.12;margin:.48em 0 .82em -.
 .pill{font-size:1rem;font-weight:700;letter-spacing:-.025em;display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:0 26px;border-radius:90px;height:54px;transition:background .2s,box-shadow .2s,color .2s,border-color .2s,transform .2s}
 .pill svg{width:20px;height:20px}
 .project-links{display:flex;align-items:center;gap:clamp(16px,1.7vw,30px);margin-top:clamp(11px,2vh,26px);width:max-content;max-width:100%}
-.project-links a{display:inline-flex;align-items:center;gap:.38em;min-height:42px;white-space:nowrap;font-size:clamp(.91rem,1.12vw,1.1rem);font-weight:700;letter-spacing:-.02em;transition:color .2s}
-.project-links svg{color:var(--orange);width:.86em;height:.86em;stroke-width:2.05;stroke-linecap:square;stroke-linejoin:miter;transition:transform .2s}
-.project-links a:is(:hover,:focus-visible){color:var(--orange)}
-.project-links a:is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
+.project-links a,#paper-pdf{display:inline-flex;align-items:center;gap:.38em;min-height:42px;white-space:nowrap;font-size:clamp(.91rem,1.12vw,1.1rem);font-weight:700;letter-spacing:-.02em;transition:color .2s}
+.project-links svg,#paper-pdf svg{color:var(--orange);width:.86em;height:.86em;stroke-width:2.05;stroke-linecap:square;stroke-linejoin:miter;transition:transform .2s}
+:is(.project-links a,#paper-pdf):is(:hover,:focus-visible){color:var(--orange)}
+:is(.project-links a,#paper-pdf):is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
 @media(max-width:850px){.project-links{gap:16px}.project-links a{font-size:.88rem}}
 @media(max-width:740px),(max-aspect-ratio:9/10){
  .project-links{gap:clamp(12px,3.4vw,26px);margin-top:8px}
@@ -124,11 +124,13 @@ h2{font-size:clamp(2rem,3.55vw,4.25rem);line-height:1.12;margin:.48em 0 .82em -.
 .topic{border-top:1px solid var(--line)}
 .topic:last-child{border-bottom:1px solid var(--line)}
 .topic button{color:#bbb;display:flex;align-items:center;justify-content:space-between;width:100%;font-size:clamp(1.16rem,1.5vw,1.75rem);letter-spacing:-.04em;font-weight:700;padding:23px 0;text-align:left}
-.topic.selected button,.topic button:hover{color:#fff}
+.topic button[aria-expanded=true],.topic button:hover{color:#fff}
+.topic button:focus-visible{outline:none}
+.topic button:focus-visible span{outline:2px solid #ff8456;outline-offset:5px}
 .topic i{width:18px;height:1.5px;background:currentColor;position:relative}
 .topic i:before{content:"";position:absolute;inset:0;transform:rotate(90deg);background:inherit;transition:transform .3s}
-.selected i{background:var(--orange)}
-.selected i:before{transform:none}
+.topic button[aria-expanded=true] i{background:var(--orange)}
+.topic button[aria-expanded=true] i:before{transform:none}
 .topic p{font-size:clamp(1rem,1.19vw,1.35rem);line-height:1.6}
 .topic p{padding-bottom:28px;margin-top:-4px;max-width:37em}
 .lede{font-size:clamp(1.09rem,1.42vw,1.65rem);line-height:1.55}
@@ -768,9 +770,11 @@ nav a{white-space:nowrap}
 #paper .section-in{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,21vw,350px);align-items:center;gap:clamp(38px,7vw,130px);padding-block:clamp(56px,6vw,110px)}
 #paper h2{margin:.48em 0 .45em;font-size:var(--chapter-title);line-height:1.15;letter-spacing:-.043em;text-wrap:balance}
 #paper .byline{font-size:clamp(1.04rem,1.4vw,1.4rem);color:#eee}
-#paper .pub-info{color:#a8a8ae;font-size:1rem;margin-top:.32rem}
+#paper-pdf{margin-top:.55rem;font-size:1rem}
+#paper .paper-preview{display:block}
+#paper .paper-preview:hover{outline:2px solid var(--orange);outline-offset:5px}
 #paper .paper-cover{display:block;width:100%;height:auto;box-shadow:0 12px 40px #000a}
-#paper details{margin-top:22px}
+#paper details{margin-top:12px}
 #paper summary{cursor:pointer;width:fit-content;color:#ccc;font-size:.94rem}
 #paper details[open] summary{color:#ff814e}
 #paper pre{font:400 .79rem/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 18px;background:#191919;border-left:2px solid var(--orange);color:#ddd;user-select:all}
@@ -788,13 +792,13 @@ nav a{white-space:nowrap}
 }
 @media(max-width:740px){
  #paper .section-in{grid-template-columns:1fr;gap:24px}
- #paper .paper-cover{width:min(78%,265px);justify-self:center}
+ #paper .paper-preview{width:min(78%,265px);justify-self:center}
 }
 </style>
 <style id="hardware-style">
 #setup .section-in{padding-top:calc(var(--bar) + clamp(24px,3.5vw,66px))}
 #setup .lab{grid-template-columns:minmax(0,1.44fr) minmax(0,1fr)}
-#setup .lab-topics{order:initial}
+#setup .lab-topics{order:initial;align-self:start}
 #setup .lab-media{width:100%;aspect-ratio:1.55}
 #setup .probe-frame{background:#eef3f6;cursor:zoom-in}
 #setup .probe-frame img{object-position:center;object-fit:contain;transform:none}
@@ -929,8 +933,8 @@ nav a{white-space:nowrap}
        <img src="media/lab.jpg" loading="lazy" alt="Robot arm with a blue fingertip sensor pressing into white foam">
        <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">01:04</span>
       </button>
-      <button class="media-view" data-video="signals" aria-label="Watch simulated signal playback" hidden>
-       <img src="media/signals-poster.jpg" loading="lazy" alt="Simulated marker displacement and reference signal dashboard">
+      <button class="media-view" data-video="signals" aria-label="Play recorded signals from the braised egg press" hidden>
+       <img src="media/signals-poster.jpg?v=egg1" loading="lazy" alt="Marker motion, force and tool travel during a press on the braised egg">
        <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">00:15</span>
       </button>
      </div>
@@ -942,7 +946,7 @@ nav a{white-space:nowrap}
      </div>
     </div>
     <div class="lab-topics">
-     <div class="topic selected">
+     <div class="topic">
       <button aria-expanded="true" aria-controls="probe-copy"><span data-zh="探头结构与安装">Probe hardware</span><i></i></button>
       <p id="probe-copy" data-assembly-zh="探头的接触面是一块厚 5 mm 的硅胶垫，粘在厚 2 mm 的透明亚克力片上。探头压向海绵时，硅胶随之形变。内部相机透过亚克力片，记录标记点的移动。" aria-live="polite" aria-atomic="true">A 5 mm silicone pad sits on a 2 mm acrylic sheet. When the pad presses against the foam, it deforms. A camera looks through the acrylic and records how the markers move.</p>
      </div>
@@ -951,8 +955,8 @@ nav a{white-space:nowrap}
       <p id="capture-copy" hidden data-zh="物体夹在两层海绵之间。UR7e 机械臂在同一位置按压三次。每次下压后短暂停留，再抬起。模型接收探头内部图像、标记点位移或力与行程记录，外部实拍仅供观看。">The UR7e presses three times at the same spot above an object hidden between two layers of foam. It pauses at the bottom of each press and then lifts. The model receives internal images, marker motion or force and travel records. Only visitors see this footage.</p>
      </div>
      <div class="topic">
-      <button aria-expanded="false" aria-controls="signal-copy"><span data-zh="模拟信号回放">Simulated signals</span><i></i></button>
-      <p id="signal-copy" hidden data-zh="模拟回放展示了 4 × 6 个标记点相对初始位置的移动。热图颜色表示像素位移。右侧的力和末端位移曲线用于对照。模拟回放和实拍分别展示不同的按压过程。">This simulation tracks a 4 × 6 grid of markers against their starting positions. Color shows displacement in pixels. Force and tool motion provide context. The simulation is separate from the lab footage.</p>
+      <button aria-expanded="false" aria-controls="signal-copy"><span data-zh="卤蛋按压实测">Braised egg signals</span><i></i></button>
+      <p id="signal-copy" hidden data-zh="这是机械臂第一次隔着海绵按压卤蛋的 15 秒实测记录。左侧箭头放大 5 倍显示 24 个标记点的移动，热图显示实际位移量（像素）。右侧曲线记录下压、保持和抬起时的三轴力（N）与末端相对位移（mm）。">These 15 seconds show the first press on a braised egg through foam. On the left, arrows magnify the motion of 24 markers fivefold. The heatmap gives displacement in pixels. On the right, follow the force (N) and tool travel (mm) along each axis as the probe presses, holds and lifts.</p>
      </div>
     </div>
    </div>
@@ -1097,7 +1101,7 @@ nav a{white-space:nowrap}
     <div class="kicker" data-zh="研究论文">Research paper</div>
     <h2 id="paper-title" lang="en">Touch What Matters: Evaluating Five Tactile Views for Object Recognition Through Foam</h2>
     <p class="byline" lang="en">NanoGenerator Group 6</p>
-    <p class="pub-info" data-zh="英文研究稿 · 2026 年 12 月 · 含实验附录">Research manuscript · December 2026 · Includes appendices</p>
+    <a id="paper-pdf" href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener"><span data-zh="论文 PDF">Paper PDF</span><svg aria-hidden="true"><use href="#outward"/></svg></a>
     <details><summary data-zh="引用这篇论文">Cite this paper</summary><pre><code>@misc{nanogenerator2026touch,
   author = {{NanoGenerator Group 6}},
   title = {{Touch What Matters}: Evaluating Five Tactile Views for Object Recognition Through Foam},
@@ -1105,7 +1109,9 @@ nav a{white-space:nowrap}
   howpublished = {Research manuscript}
 }</code></pre></details>
    </div>
-   <img class="paper-cover" src="paper/first-page.jpg" width="918" height="1188" loading="lazy" alt="Touch What Matters, page 1">
+   <a class="paper-preview" href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener" aria-labelledby="paper-pdf paper-title">
+    <img class="paper-cover" src="paper/first-page.jpg?v=hardware" width="918" height="1188" loading="lazy" alt="">
+   </a>
   </div>
  </section>
  <section class="section" id="team" aria-labelledby="team-title">
@@ -1458,7 +1464,7 @@ nav a{white-space:nowrap}
 })();
 
 
-function mediaUrl(kind){return 'media/'+kind+'.mp4'}
+function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':'')}
 
 
 (() => {
@@ -1468,7 +1474,7 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
  const media=$('#footage'), player=$('#player'), nav=$('#navigation'), menu=$('#menu');
  const items={
    press:{name:['Lab footage','真机实拍'],cap:['A robot presses a visuotactile sensor into the foam and releases it.','机械臂带动视触觉传感器反复按压海绵。']},
-   signals:{name:['Simulated signals','模拟信号回放'],cap:['Marker displacement is shown in pixels. This simulated sequence is independent of the lab footage.','标记点位移以像素为单位。这段模拟回放与真机实拍相互独立。']}
+   signals:{name:['Braised egg signals','卤蛋按压实测'],cap:['First press through foam, shown at recorded speed. The clock follows the original recording. Heatmap colors show marker displacement in pixels.','第一次隔着海绵按压卤蛋，按原速播放。画面时钟保留原始时间，热图颜色表示标记点的像素位移。']}
  };
  const frame=$('.probe-frame'), photo=$('#probe-image'), tabs=$('.probe-tabs');
  const hardware={
@@ -1531,7 +1537,7 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
    selectPart(frame.dataset.detail);
    all('[data-video]').forEach(el=>label(el,tr('Play ','播放')+items[el.dataset.video].name[language]));
    $('[data-video=press] img').alt=tr('A robot arm pressing a blue probe into white foam','机械臂带动蓝色探头按压白色海绵');
-   $('[data-video=signals] img').alt=tr('Simulated marker displacement and reference signals','标记点位移和参考信号的模拟回放');
+   $('[data-video=signals] img').alt=tr('Marker motion, force and tool travel during a press on the braised egg','按压卤蛋时的标记点运动、三轴力和末端相对位移');
    window.touchScene.resize();
  }
  $('#language').addEventListener('click',()=>{
@@ -1568,11 +1574,14 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
  checkNavigation();
  const choices=all('.topic'), views=all('.media-view');
  choices.forEach((item,i)=>{
-   item.querySelector('button').onclick=()=>{
+   const button=item.querySelector('button');
+   button.onclick=()=>{
+     const opening=button.getAttribute('aria-expanded')!=='true';
      choices.forEach((entry,j)=>{
-       entry.classList.toggle('selected',i===j);
-       entry.querySelector('button').setAttribute('aria-expanded',String(i===j));
-       entry.querySelector('p').hidden=i!==j;
+       const expanded=opening&&i===j;
+       entry.querySelector('button').setAttribute('aria-expanded',String(expanded));
+       entry.querySelector('p').hidden=!expanded;
+       // Keep the last preview available when all descriptions are closed.
        views[j].hidden=i!==j;
        if(views[j]===frame)tabs.hidden=i!==j;
        views[j].classList.toggle('active',i===j);
