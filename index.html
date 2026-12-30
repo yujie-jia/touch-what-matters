@@ -578,7 +578,6 @@ nav a{white-space:nowrap}
 </style>
 <style>
 #results{--soft:#aaa9ab;--hot:#ff7947;scroll-margin-top:var(--bar)}
-#results .section-in{padding-block:clamp(76px,7vw,142px)}
 #results h2{margin-bottom:.36em;max-width:20em;font-size:clamp(2.1rem,4.6vw,5.5rem);line-height:1.12}
 #results .lede{max-width:57em;font-size:clamp(1.05rem,1.32vw,1.42rem)}
 #results table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:28px 0 18px;line-height:1.35}
@@ -639,12 +638,17 @@ nav a{white-space:nowrap}
 .study-jump a:hover,.study-docs a:hover{color:var(--orange)}
 #experiments h2{font-size:clamp(2.45rem,4.55vw,5.6rem);margin-bottom:.55em}
 #experiments h2:lang(zh-CN){letter-spacing:-.04em;font-size:clamp(2rem,4vw,5rem)}
-#human-experiments{border-top:1px solid var(--line);margin-top:clamp(52px,6vw,110px);padding-top:32px}
+#experiments .section-in>article+article{border-top:1px solid var(--line);margin-top:clamp(44px,5.3vw,94px);padding-top:clamp(28px,3.5vw,58px)}
+#experiments #human-results h2,#experiments #results h2{font-size:clamp(2rem,3.7vw,4.1rem);max-width:25em;line-height:1.1;margin:.56em 0 .36em;letter-spacing:-.052em}
+#model-results{scroll-margin-top:calc(var(--bar) + 32px)}
+#human-results .study-note{line-height:1.55}
+#experiments .study-jump{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px 16px}
+@media(max-width:1100px){#experiments .study-jump{grid-template-columns:1fr 1fr;justify-content:normal}}
+@media(max-width:490px){#experiments .study-jump{gap:6px 10px}#experiments .study-jump a{font-size:.84rem;max-width:100%}#experiments .study-jump a:after{margin-left:auto}}
+@media(max-width:359px){#experiments .study-jump a{font-size:.78rem}}
 .human-film{width:min(100%,1248px,max(560px,calc((var(--vh) - var(--bar) - 172px) * 16 / 9)));margin:28px auto 0}
 #human-experiments video{width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;background:#111}
 .study-docs{justify-content:center;margin-top:12px;gap:4px 24px;font-size:.96rem}
-#human-results{scroll-margin-top:calc(var(--bar) + 24px);margin-top:clamp(40px,5vw,80px)}
-#human-results h3{font-size:clamp(1.65rem,2.8vw,3rem);line-height:1.2;letter-spacing:-.04em}
 #human-results table{width:100%;border-collapse:collapse;margin:22px 0;font-variant-numeric:tabular-nums}
 #human-results th,#human-results td{text-align:right;padding:15px 0 15px 12px;border-bottom:1px solid var(--line)}
 #human-results th:first-child{text-align:left;padding-left:0}
@@ -749,8 +753,7 @@ nav a{white-space:nowrap}
    <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
    <a href="#film" data-zh="短片">Film</a>
    <a href="#setup" data-zh="实验装置">Setup</a>
-   <a href="#experiments" data-zh="实验设计">Experiments</a>
-   <a href="#results" data-zh="实验结果">Results</a>
+   <a href="#experiments" data-zh="实验与结果">Experiments &amp; Results</a>
    <a href="#paper" data-zh="论文">Paper</a>
    <a href="#team" data-zh="团队">Team</a>
    <a href="mem.html" data-zh="时间线" title="Project timeline" target="_blank" rel="noopener">Mem</a>
@@ -836,36 +839,16 @@ nav a{white-space:nowrap}
    </div>
   </div>
  </section>
- <section class="section" id="experiments">
+ <section class="section" id="experiments" aria-label="Experiments &amp; Results">
   <div class="section-in">
    <div class="study-jump">
-    <a href="#model-experiments" data-zh="模型实验">Model experiments</a>
     <a href="#human-experiments" data-zh="人工实验">Human experiments</a>
+    <a href="#human-results" data-zh="人工实验结果">Human experiments results</a>
+    <a href="#model-experiments" data-zh="模型实验">Model experiments</a>
+    <a href="#results" data-zh="模型实验结果">Model experiments results</a>
    </div>
-   <article id="model-experiments" aria-labelledby="model-label">
-    <div class="kicker" id="model-label" data-zh="01　模型实验">01　Model experiments</div>
-    <div id="model-inputs" aria-labelledby="mi-title">
-     <h3 id="mi-title" data-zh="从 14 件物体中认出一件">One object out of fourteen</h3>
-     <p class="mi-intro" data-zh="选择物体，拖动时间轴，切换 R1–R5，了解同一组三次按压在每种配置下如何呈现。切换物体会保留按压轮次与相对时刻。">Pick an object and drag the timeline. Switch R1–R5 to see how each view presents the same three presses. Changing objects keeps the same press and time.</p>
-     <div class="mi-tabs"></div>
-     <div class="mi-head"><div class="mi-rounds"></div><div class="mi-formats"></div></div>
-     <div class="mi-screen"></div>
-     <div class="mi-transport"></div>
-     <p class="mi-explain" aria-live="polite"></p>
-     <p class="mi-note" data-zh="回放用于审阅。点击「模型实收图片」查看该配置的实际输入。模型看不到实物照片和正确答案。">The replay is for inspection. Open Model input to see the exact images used in the trial. The model never sees the object photo or its identity.</p>
-     <div class="rx-foot"><a href="#results" data-zh="查看识别结果">Recognition results</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile" data-zh="GitHub 源码" target="_blank" rel="noopener">GitHub code</a></div>
-     <noscript>Enable JavaScript to compare the five tactile inputs.</noscript>
-    </div>
-    <h2 data-zh="模型如何作答与计分">How we score recognition</h2>
-    <div class="experiment-grid"><div class="experiment-copy"><p class="lede" data-zh="每题启动一个全新会话。模型从同一份 A–N 候选名单中选出一个物体，选项顺序随机打乱。首选即本题答案。">Each trial starts a fresh agent. It sees the same 14 candidate names, A–N, in shuffled order. The first choice is its answer.</p><dl><div><dt data-zh="输入">Input</dt><dd data-zh="每种配置使用同一摆放下的三次按压。主配置 R3 展示 24 个标记点的时空位移。另设只给候选名单的纯语言对照。">Each view uses three presses at one placement. R3, the primary view, shows the motion of 24 markers. A separate control gets only the candidate list.</dd></div><div><dt data-zh="作答">Response</dt><dd data-zh="按可能性列出三个不同编号，分配合计 100% 的整数权重。权重只表示这三项间的相对信心。">Rank three distinct IDs and assign integer weights totaling 100%. The weights express confidence within those three choices.</dd></div><div><dt data-zh="评分">Score</dt><dd data-zh="Top-1 统计首选命中率。Top-2 和 Top-3 分别统计前两项和前三项中包含答案的比例。无效作答计错。">Top-1 counts correct first choices. Top-2 and Top-3 also credit answers ranked second and third. Invalid responses count as misses.</dd></div></dl></div>
-    <figure>
-     <img src="media/layers.svg" width="580" height="430" style="height:auto" alt="Exploded view of a gear between two foam layers" loading="lazy">
-     <figcaption data-zh="海绵夹层示意。图中的齿轮不在本次 14 件实物中。">Foam layers, illustrated. The gear was not one of the 14 test objects.</figcaption>
-    </figure>
-   </div>
-   </article>
    <article id="human-experiments" aria-labelledby="human-label">
-    <div class="kicker" id="human-label" data-zh="02　人工实验">02　Human experiments</div>
+    <div class="kicker" id="human-label" data-zh="01　人工实验">01　Human experiments</div>
     <div class="human-film">
      <video id="human-press" aria-labelledby="human-label" src="human/press.mp4?v=2" data-poster="human/press.jpg?v=2" width="1248" height="702" playsinline muted controls preload="none"></video>
      <div class="study-docs">
@@ -926,8 +909,10 @@ nav a{white-space:nowrap}
     <p class="study-note" data-zh="人和模型使用同一份 A–N 候选名单。人手主动探索海绵，模型读取机器人采集的固定记录。">The human and model share the A–N vocabulary. The person explored the foam by hand. The model received a fixed recording.</p>
      </details>
     </div>
-    <section id="human-results" aria-labelledby="human-score-title">
-     <h3 id="human-score-title" data-zh="人工实验结果">Human experiment results</h3>
+   </article>
+   <article id="human-results" aria-labelledby="human-result-label">
+    <div class="kicker" id="human-result-label" data-zh="02　人工实验结果">02　Human experiments results</div>
+     <h2 id="human-score-title" data-zh="14 件物体中，8 件首选正确">Eight correct first choices out of fourteen</h2>
      <p class="study-note" data-zh="1 名受试者 · 14 道触觉辨认题 · 14 件候选物">1 participant · 14 touch trials · 14 candidate objects</p>
      <table aria-labelledby="human-score-title">
       <thead><tr><th scope="col" data-zh="指标">Metric</th><th scope="col" data-zh="命中数 / 总题数">Hits / trials</th><th scope="col" data-zh="正确率">Accuracy</th></tr></thead>
@@ -938,18 +923,41 @@ nav a{white-space:nowrap}
       </tbody>
      </table>
      <p class="study-note" data-zh="8 题首选正确，另有 2 题第二位正确。结果来自 1 名受试者，接触方式和模型不同。按原记录合并重复项、未列项计零，正确物体获得的平均权重为 47.86%。">Eight correct first choices and two more second choices. This is a single participant with a different contact protocol. The published mean weight on the answer was 47.86%, counting unlisted objects as zero and combining duplicate entries.</p>
-    </section>
    </article>
-  </div>
- </section>
- <section id="results" class="section"><div class="section-in"><div class="kicker" data-zh="模型结果　/　14 件物体">Model results　/　14 objects</div><h2 data-zh="首选集中在少数物体上">First choices clustered on a few objects</h2><p class="lede" data-zh="主配置 R3 在 42 题中有 35 次首选纸巾，首选命中 3/42（7.14%），与均匀随机基准相同。R5 融合的 Top-3 最高，为 13/42（30.95%），首选也只命中 3 题。">R3 put pocket tissues first in 35 of 42 trials. Its Top-1 score was 3/42 (7.14%), the uniform baseline. Fusion had the highest Top-3 score, 13/42 (30.95%), and 3/42 correct first choices.</p><p class="rx-desc" data-zh="gpt-6.3-astra · 每组 14 件物体 × 3 轮 · 共 252 题 · 无效或缺失 1 题">gpt-6.3-astra · 14 objects × 3 runs per view · 252 trials · 1 invalid or missing</p><table><thead><tr><th scope="col" data-zh="输入">Input</th><th scope="col">Top-1</th><th scope="col">Top-2</th><th scope="col">Top-3</th></tr></thead><tbody><tr class=""><th scope="row"><b>R1</b><span data-zh="原始图像">Camera</span></th><td>7.14% <small>3/42</small></td><td>11.90% <small>5/42</small></td><td>21.43% <small>9/42</small></td></tr>
+   <article id="model-experiments" aria-labelledby="model-label">
+    <div class="kicker" id="model-label" data-zh="03　模型实验">03　Model experiments</div>
+    <div id="model-inputs" aria-labelledby="mi-title">
+     <h3 id="mi-title" data-zh="从 14 件物体中认出一件">One object out of fourteen</h3>
+     <p class="mi-intro" data-zh="选择物体，拖动时间轴，切换 R1–R5，了解同一组三次按压在每种配置下如何呈现。切换物体会保留按压轮次与相对时刻。">Pick an object and drag the timeline. Switch R1–R5 to see how each view presents the same three presses. Changing objects keeps the same press and time.</p>
+     <div class="mi-tabs"></div>
+     <div class="mi-head"><div class="mi-rounds"></div><div class="mi-formats"></div></div>
+     <div class="mi-screen"></div>
+     <div class="mi-transport"></div>
+     <p class="mi-explain" aria-live="polite"></p>
+     <p class="mi-note" data-zh="回放用于审阅。点击「模型实收图片」查看该配置的实际输入。模型看不到实物照片和正确答案。">The replay is for inspection. Open Model input to see the exact images used in the trial. The model never sees the object photo or its identity.</p>
+     <div class="rx-foot"><a href="#results" data-zh="查看识别结果">Recognition results</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile" data-zh="GitHub 源码" target="_blank" rel="noopener">GitHub code</a></div>
+     <noscript>Enable JavaScript to compare the five tactile inputs.</noscript>
+    </div>
+    <h2 data-zh="模型如何作答与计分">How we score recognition</h2>
+    <div class="experiment-grid"><div class="experiment-copy"><p class="lede" data-zh="每题启动一个全新会话。模型从同一份 A–N 候选名单中选出一个物体，选项顺序随机打乱。首选即本题答案。">Each trial starts a fresh agent. It sees the same 14 candidate names, A–N, in shuffled order. The first choice is its answer.</p><dl><div><dt data-zh="输入">Input</dt><dd data-zh="每种配置使用同一摆放下的三次按压。主配置 R3 展示 24 个标记点的时空位移。另设只给候选名单的纯语言对照。">Each view uses three presses at one placement. R3, the primary view, shows the motion of 24 markers. A separate control gets only the candidate list.</dd></div><div><dt data-zh="作答">Response</dt><dd data-zh="按可能性列出三个不同编号，分配合计 100% 的整数权重。权重只表示这三项间的相对信心。">Rank three distinct IDs and assign integer weights totaling 100%. The weights express confidence within those three choices.</dd></div><div><dt data-zh="评分">Score</dt><dd data-zh="Top-1 统计首选命中率。Top-2 和 Top-3 分别统计前两项和前三项中包含答案的比例。无效作答计错。">Top-1 counts correct first choices. Top-2 and Top-3 also credit answers ranked second and third. Invalid responses count as misses.</dd></div></dl></div>
+    <figure>
+     <img src="media/layers.svg" width="580" height="430" style="height:auto" alt="Exploded view of a gear between two foam layers" loading="lazy">
+     <figcaption data-zh="海绵夹层示意。图中的齿轮不在本次 14 件实物中。">Foam layers, illustrated. The gear was not one of the 14 test objects.</figcaption>
+    </figure>
+   </div>
+   </article>
+   <article id="results" aria-labelledby="model-results"><div class="result-content">
+    <div class="kicker" id="model-results" data-zh="04　模型实验结果">04　Model experiments results</div>
+    <h2 data-zh="首选集中在少数物体上">First choices clustered on a few objects</h2><p class="lede" data-zh="主配置 R3 在 42 题中有 35 次首选纸巾，首选命中 3/42（7.14%），与均匀随机基准相同。R5 融合的 Top-3 最高，为 13/42（30.95%），首选也只命中 3 题。">R3 put pocket tissues first in 35 of 42 trials. Its Top-1 score was 3/42 (7.14%), the uniform baseline. Fusion had the highest Top-3 score, 13/42 (30.95%), and 3/42 correct first choices.</p><p class="rx-desc" data-zh="gpt-6.3-astra · 每组 14 件物体 × 3 轮 · 共 252 题 · 无效或缺失 1 题">gpt-6.3-astra · 14 objects × 3 runs per view · 252 trials · 1 invalid or missing</p><table><thead><tr><th scope="col" data-zh="输入">Input</th><th scope="col">Top-1</th><th scope="col">Top-2</th><th scope="col">Top-3</th></tr></thead><tbody><tr class=""><th scope="row"><b>R1</b><span data-zh="原始图像">Camera</span></th><td>7.14% <small>3/42</small></td><td>11.90% <small>5/42</small></td><td>21.43% <small>9/42</small></td></tr>
 <tr class=""><th scope="row"><b>R2</b><span data-zh="空间位移">Spatial</span></th><td>7.14% <small>3/42</small></td><td>11.90% <small>5/42</small></td><td>21.43% <small>9/42</small></td></tr>
 <tr class="rx-primary"><th scope="row"><b>R3</b><span data-zh="时空位移">Motion</span></th><td>7.14% <small>3/42</small></td><td>19.05% <small>8/42</small></td><td>23.81% <small>10/42</small></td></tr>
 <tr class=""><th scope="row"><b>R4</b><span data-zh="力与行程">Force</span></th><td>4.76% <small>2/42</small></td><td>11.90% <small>5/42</small></td><td>16.67% <small>7/42</small></td></tr>
 <tr class=""><th scope="row"><b>R5</b><span data-zh="融合">Fusion</span></th><td>7.14% <small>3/42</small></td><td>16.67% <small>7/42</small></td><td>30.95% <small>13/42</small></td></tr>
 <tr class="rx-control"><th scope="row"><b>L0</b><span data-zh="纯语言">Text only</span></th><td>7.14% <small>3/42</small></td><td>9.52% <small>4/42</small></td><td>21.43% <small>9/42</small></td></tr>
 <tr class="rx-control"><th scope="row" data-zh="均匀随机">Uniform guess</th><td>7.14% <small>1/14</small></td><td>14.29% <small>2/14</small></td><td>21.43% <small>3/14</small></td></tr></tbody></table><p class="rx-desc" data-zh="Top-1 为主要指标。三轮测评复用相同按压记录。各组差异包含版式和图片数量的影响，结果仅适用于这 14 件实物及其当前摆放。">Top-1 is the primary score. The three runs reuse each recording. Differences describe this set of 14 placements and include changes in layout and image count.</p>
-<div class="rx-foot"><a href="#paper" data-zh="查看论文">Paper</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile" data-zh="GitHub 源码" target="_blank" rel="noopener">GitHub code</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip" data-zh="下载复算包" target="_blank" rel="noopener">Reproduce scores</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/results" data-zh="逐题结果" target="_blank" rel="noopener">Trial records</a></div></div></section>
+<div class="rx-foot"><a href="paper/Touch-What-Matters.pdf" target="_blank" rel="noopener" data-zh="论文 PDF">Paper PDF</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters" target="_blank" rel="noopener">Hugging Face</a><a href="https://github.com/yujie-jia/active-tactile" data-zh="GitHub 源码" target="_blank" rel="noopener">GitHub code</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/resolve/main/reproduce.zip" data-zh="下载复算包" target="_blank" rel="noopener">Reproduce scores</a><a href="https://huggingface.co/datasets/jyj1007/touch-what-matters/tree/main/results" data-zh="逐题结果" target="_blank" rel="noopener">Trial records</a></div></div></article>
+  </div>
+ </section>
  <section id="paper" class="section" aria-labelledby="paper-title">
   <div class="section-in">
    <div>
@@ -1381,7 +1389,7 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'}
    const y=window.scrollY, h=innerHeight, threshold=Math.max($('#mast').offsetHeight+1,Math.min(h*.32,innerWidth*.5));
    $('#mast').classList.toggle('solid',y>50);
    let section='#overview';
-   for(const id of ['#film','#setup','#experiments','#results','#paper','#team']){
+   for(const id of ['#film','#setup','#experiments','#paper','#team']){
      if($(id).getBoundingClientRect().top<=threshold)section=id;
    }
    if(y+h>=document.documentElement.scrollHeight-4)section='#team';
