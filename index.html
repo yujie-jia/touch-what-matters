@@ -35,7 +35,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ff8456;outline-offset:6p
 .brand{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;font-size:1.28rem;letter-spacing:-.053em;font-weight:700}
 nav,.tools,#language{display:flex;align-items:center}
 nav{gap:clamp(24px,2.6vw,56px);margin:auto;color:#c1c1c1;font-size:.95rem;letter-spacing:-.018em}
-nav a{position:relative;padding:10px 0;transition:color .25s}
+nav a,nav .mem-link{position:relative;padding:10px 0;transition:color .25s}
 nav a:hover,nav a[aria-current]{color:#fff}
 nav a:after{position:absolute;bottom:3px;content:"";height:2px;background:var(--orange);width:100%;left:0;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 nav a[aria-current]:after{transform:scaleX(1)}
@@ -491,7 +491,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 */#mast .home-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:40px;padding:0 13px;border:1px solid #ffffff45;border-radius:30px;white-space:nowrap;font-size:.87rem;color:#fafafa}
 #mast .home-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-#mast .home-link:disabled{opacity:.55;cursor:not-allowed}
+#mast .home-link:disabled,#mast .mem-link:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:1250px){
  #mast .home-link{padding:0}
  #mast .home-link span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -596,7 +596,7 @@ html.cinema {overflow:hidden}
 }
 </style>
 <style>
-nav a{white-space:nowrap}
+nav a,nav .mem-link{white-space:nowrap}
 @media (min-width:851px) and (max-width:1220px){
   #mast .bar{gap:18px;padding-inline:3.4%}
   #mast .tools{min-width:0}
@@ -866,7 +866,7 @@ nav a{white-space:nowrap}
    <a href="#experiments" data-zh="实验与结果">Experiments &amp; Results</a>
    <a href="#paper" data-zh="论文">Paper</a>
    <a href="#team" data-zh="团队">Team</a>
-   <a href="mem.html" data-zh="时间线" title="Project timeline" target="_blank" rel="noopener">Mem</a>
+   <button type="button" class="mem-link" disabled data-zh="时间线">Mem</button>
   </nav>
   <div class="tools">
    <button class="home-link" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span data-zh="返回主页">Home</span></button>
@@ -1128,16 +1128,16 @@ nav a{white-space:nowrap}
    <div class="kicker" data-zh="项目团队">People</div>
    <h2 id="team-title" data-zh="团队成员">Meet the team<span>.</span></h2>
    <ul class="team-names" role="list" lang="en">
-    <li><a href="mem.html?member=yujie" lang="en" target="_blank" rel="noopener">Yujie Jia</a></li>
-    <li><a href="mem.html?member=zhilong" lang="en" target="_blank" rel="noopener">Zhilong Wan</a></li>
-    <li><a href="mem.html?member=xinyue" lang="en" target="_blank" rel="noopener">Xinyue Zhang</a></li>
-    <li><a href="mem.html?member=guodong" lang="en" target="_blank" rel="noopener">Guodong Qi</a></li>
-    <li><a href="mem.html?member=xiaopeng" lang="en" target="_blank" rel="noopener">Xiaopeng Lin</a></li>
-    <li><a href="mem.html?member=jinwen" lang="en" target="_blank" rel="noopener">Jinwen Ma</a></li>
+    <li><span lang="en" data-member="yujie">Yujie Jia</span></li>
+    <li><span lang="en" data-member="zhilong">Zhilong Wan</span></li>
+    <li><span lang="en" data-member="xinyue">Xinyue Zhang</span></li>
+    <li><span lang="en" data-member="guodong">Guodong Qi</span></li>
+    <li><span lang="en" data-member="xiaopeng">Xiaopeng Lin</span></li>
+    <li><span lang="en" data-member="jinwen">Jinwen Ma</span></li>
    </ul>
    <div class="team-guidance">
     <div><h3 data-zh="指导老师">Faculty Advisor</h3><span lang="en">Wenbo Ding</span></div>
-    <div><h3 data-zh="合作同学">Collaborator</h3><a href="mem.html?member=rui" lang="en" target="_blank" rel="noopener">Rui Li</a></div>
+    <div><h3 data-zh="合作同学">Collaborator</h3><span lang="en" data-member="rui">Rui Li</span></div>
    </div>
   </div>
  </section>
@@ -1554,7 +1554,6 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
    label($('#dismiss'),tr('Close','关闭'));
    label(menu,tr('Menu','菜单'));
    nav.setAttribute('aria-label',tr('Project','项目导航'));
-   nav.querySelector('[href="mem.html"]').title=tr('Project timeline','项目时间线');
    label($('#film-start'),tr('Play project film','播放项目短片'));
    for(const el of [$('#film'),$('#project-film')])el.setAttribute('aria-label',tr('Project film','项目短片'));
    playbackLabels();

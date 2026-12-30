@@ -31,7 +31,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ff8456;outline-offset:6p
 .brand{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;font-size:1.28rem;letter-spacing:-.053em;font-weight:700}
 nav,.tools,#language{display:flex;align-items:center}
 nav{gap:clamp(24px,2.6vw,56px);margin:auto;color:#c1c1c1;font-size:.95rem;letter-spacing:-.018em}
-nav a{position:relative;padding:10px 0;transition:color .25s}
+nav a,nav .mem-link{position:relative;padding:10px 0;transition:color .25s}
 nav a:hover,nav a[aria-current]{color:#fff}
 nav a:after{position:absolute;bottom:3px;content:"";height:2px;background:var(--orange);width:100%;left:0;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 nav a[aria-current]:after{transform:scaleX(1)}
@@ -142,7 +142,7 @@ dialog button{display:grid;place-items:center;height:38px;width:38px;border-radi
 @media(max-width:370px){.brand{font-size:.92rem;gap:6px}.bar,.tools{gap:4px}.brand img{width:25px}.count{font-size:.71rem}#language{min-width:48px}footer{flex-wrap:wrap;gap:20px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
-nav a{white-space:nowrap}
+nav a,nav .mem-link{white-space:nowrap}
 @media (min-width:851px) and (max-width:1220px){
   #mast .bar{gap:18px;padding-inline:3.4%}
   #mast .tools{min-width:0}
@@ -340,7 +340,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */#mast .home-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:40px;padding:0 13px;border:1px solid #ffffff45;border-radius:30px;white-space:nowrap;font-size:.87rem;color:#fafafa}
 #mast .home-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-#mast .home-link:disabled{opacity:.55;cursor:not-allowed}
+#mast .home-link:disabled,#mast .mem-link:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:1250px){
  #mast .home-link{padding:0}
  #mast .home-link span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -382,7 +382,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <a href="index.html#experiments" data-zh="实验与结果" target="_blank" rel="noopener">Experiments &amp; Results</a>
    <a href="index.html#paper" data-zh="论文" target="_blank" rel="noopener">Paper</a>
    <a href="index.html#team" data-zh="团队" target="_blank" rel="noopener">Team</a>
-   <a href="mem.html" aria-current="page" data-zh="时间线" title="Project timeline" target="_blank" rel="noopener">Mem</a>
+   <button type="button" class="mem-link" disabled data-zh="时间线">Mem</button>
   </nav>
   <div class="tools">
    <button class="home-link" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span data-zh="返回主页">Home</span></button>
@@ -395,12 +395,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <section class="hero" aria-labelledby="title">
   <canvas id="ripple" aria-hidden="true"></canvas>
   <div class="bound head">
-   <div class="kicker" data-zh="2026 年 12 月">December 2026</div>
+   <div class="kicker" hidden data-zh="2026 年 12 月">December 2026</div>
    <h1 id="title"><span data-zh="项目时间线">Project timeline</span><b>.</b></h1>
-   <p data-zh="从第一张设计图到人工测评，记录每位成员如何让机器人隔着海绵感知物体。">How we built the sensor, automated each press and tested what a robot could feel through foam.</p>
+   <p data-zh="时间线暂未开放。">The timeline is temporarily unavailable.</p>
+   <p hidden data-zh="从第一张设计图到人工测评，记录每位成员如何让机器人隔着海绵感知物体。">How we built the sensor, automated each press and tested what a robot could feel through foam.</p>
   </div>
  </section>
- <div class="filters">
+ <div class="filters" hidden>
   <div class="bound filterline">
    <div class="tabs" role="group" aria-label="Filter by contributor">
     <button data-person="" aria-pressed="true" data-zh="全部">Everyone</button>
@@ -425,7 +426,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <span role="status" aria-live="polite" class="count">12 milestones</span>
   </div>
  </div>
- <ol id="events" class="bound track" role="list">
+ <ol id="events" class="bound track" role="list" hidden>
   <li id="start" data-crew="yujie xinyue guodong">
    <div class="time"><a data-zh="12 月 10 日前" href="#start">Before Dec 10</a></div>
    <article class="item">
@@ -592,7 +593,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   document.documentElement.lang=zh?'zh-CN':'en';
   document.title=local('Project timeline','项目时间线')+' — Touch What Matters';
   for(const [el,en,cn] of phrases) el.textContent=local(en,cn);
-  $('nav [aria-current]').title=local('Project timeline','项目时间线');
   label(lang,local('切换到中文','Switch to English'));
   label(menu,local('Menu','菜单')); label($('nav'),local('Project','项目导航'));
   label(select,local('Filter by contributor','按成员筛选'));label($('.tabs'),select.getAttribute('aria-label'));
