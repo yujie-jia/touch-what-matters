@@ -884,7 +884,7 @@ nav a{white-space:nowrap}
     <div class="project-author" lang="en">NanoGenerator Group 6</div>
     <p data-zh="物体藏在两层海绵之间，机器人只凭触觉能认出它吗？">Can a robot identify an object hidden between two layers of foam using touch alone?</p>
     <div class="actions">
-     <button class="pill primary" id="watch"><svg><use href="#play"/></svg><span data-zh="观看实拍">Watch demo</span></button>
+     <button class="pill primary" id="watch" type="button" aria-controls="project-film"><svg><use href="#play"/></svg><span data-zh="观看短片">Watch film</span></button>
      <button class="pill hold" id="press"><svg><use href="#finger"/></svg><span data-zh="长按体验">Press &amp; hold</span></button>
     </div>
     <div class="project-links">
@@ -1611,7 +1611,6 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
    }
  }
  views.forEach(view=>view.onclick=()=>open(view.dataset.video));
- $('#watch').onclick=()=>open('press');
  $('#dismiss').onclick=()=>player.close();
  player.addEventListener('click',e=>{
    if(e.target!==player)return;
@@ -1681,10 +1680,11 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
 /* Project film. */
 (() => {
  const film=document.querySelector('#project-film');
+ const watch=document.querySelector('#watch');
  const start=document.querySelector('#film-start');
  const error=document.querySelector('#film-error');
  function reveal(){
-   const focused=document.activeElement===start;
+   const focused=document.activeElement===start || document.activeElement===watch;
    start.hidden=true;
    film.controls=true;
    if(focused)film.focus({preventScroll:true});
@@ -1702,6 +1702,7 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
  }
  start.hidden=false;
  film.controls=false;
+ watch.addEventListener('click',playFilm);
  start.addEventListener('click',playFilm);
  film.addEventListener('play',reveal);
  film.addEventListener('error',()=>{reveal();error.hidden=false});
