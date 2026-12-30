@@ -800,6 +800,11 @@ nav a{white-space:nowrap}
 #setup .lab{grid-template-columns:minmax(0,1.44fr) minmax(0,1fr)}
 #setup .lab-topics{order:initial;align-self:start}
 #setup .lab-media{width:100%;aspect-ratio:1.55}
+.robot-view{background:#080808}
+#robot-start,#robot-press{width:100%;height:100%;display:block;position:relative}
+#robot-start:focus-visible,#robot-press:focus-visible{outline-offset:-4px}
+#robot-press{object-fit:contain}
+#robot-rate{top:clamp(9px,1.2vw,15px);right:clamp(9px,1.2vw,15px);bottom:auto;pointer-events:none;font-size:clamp(.7rem,1.05vw,.84rem);font-weight:600;text-transform:none;color:#fff;background:#101010e6;border:1px solid #ffffff36}
 #setup .probe-frame{background:#eef3f6;cursor:zoom-in}
 #setup .probe-frame img{object-position:center;object-fit:contain;transform:none}
 #setup .probe-frame:is([data-detail=markers],[data-detail=ur7e]){background:#141414}
@@ -929,10 +934,14 @@ nav a{white-space:nowrap}
        </span>
        <span class="duration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg><span data-zh="放大">Enlarge</span></span>
       </button>
-      <button class="media-view" data-video="press" aria-label="Watch the robot press into the foam" hidden>
-       <img src="media/lab.jpg" loading="lazy" alt="Robot arm with a blue fingertip sensor pressing into white foam">
-       <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">01:04</span>
-      </button>
+      <div class="media-view robot-view" hidden>
+       <button id="robot-start" type="button" data-video="press" aria-controls="robot-press" aria-describedby="robot-rate" aria-label="Play robot press">
+        <img src="media/lab.jpg" loading="lazy" alt="Robot arm with a blue fingertip sensor pressing into white foam">
+        <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">01:04</span>
+       </button>
+       <video id="robot-press" src="media/press.mp4" playsinline muted controls preload="none" aria-labelledby="robot-label" aria-describedby="robot-rate" hidden></video>
+       <span id="robot-rate" class="duration">2× speed</span>
+      </div>
       <button class="media-view" data-video="signals" aria-label="Play recorded signals from the braised egg press" hidden>
        <img src="media/signals-poster.jpg?v=egg1" loading="lazy" alt="Marker motion, force and tool travel during a press on the braised egg">
        <span class="view-play"><svg><use href="#play"/></svg></span><span class="duration">00:15</span>
@@ -951,7 +960,7 @@ nav a{white-space:nowrap}
       <p id="probe-copy" data-assembly-zh="探头的接触面是一块厚 5 mm 的硅胶垫，粘在厚 2 mm 的透明亚克力片上。探头压向海绵时，硅胶随之形变。内部相机透过亚克力片，记录标记点的移动。" aria-live="polite" aria-atomic="true">A 5 mm silicone pad sits on a 2 mm acrylic sheet. When the pad presses against the foam, it deforms. A camera looks through the acrylic and records how the markers move.</p>
      </div>
      <div class="topic">
-      <button aria-expanded="false" aria-controls="capture-copy"><span data-zh="真机按压">Robot in action</span><i></i></button>
+      <button aria-expanded="false" aria-controls="capture-copy"><span id="robot-label" data-zh="真机按压">Robot in action</span><i></i></button>
       <p id="capture-copy" hidden data-zh="物体夹在两层海绵之间。UR7e 机械臂在同一位置按压三次。每次下压后短暂停留，再抬起。模型接收探头内部图像、标记点位移或力与行程记录，外部实拍仅供观看。">The UR7e presses three times at the same spot above an object hidden between two layers of foam. It pauses at the bottom of each press and then lifts. The model receives internal images, marker motion or force and travel records. Only visitors see this footage.</p>
      </div>
      <div class="topic">
@@ -1473,7 +1482,7 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
  const labels=all('[data-zh]').map(el=>[el,el.innerHTML,el.dataset.zh]);
  const media=$('#footage'), player=$('#player'), nav=$('#navigation'), menu=$('#menu');
  const items={
-   press:{name:['Lab footage','真机实拍'],cap:['A robot presses a visuotactile sensor into the foam and releases it.','机械臂带动视触觉传感器反复按压海绵。']},
+   press:{name:['robot press','真机按压']},
    signals:{name:['Braised egg signals','卤蛋按压实测'],cap:['First press through foam, shown at recorded speed. The clock follows the original recording. Heatmap colors show marker displacement in pixels.','第一次隔着海绵按压卤蛋，按原速播放。画面时钟保留原始时间，热图颜色表示标记点的像素位移。']}
  };
  const frame=$('.probe-frame'), photo=$('#probe-image'), tabs=$('.probe-tabs');
@@ -1503,6 +1512,22 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
  try{language=localStorage.getItem('twm-lang')==='zh'?1:0}catch{}
  function label(el,text){el.title=text;el.setAttribute('aria-label',text)}
  const tr=(en,zh)=>language?zh:en;
+ const robot=$('#robot-press'), robotStart=$('#robot-start');
+ robot.defaultPlaybackRate=2;
+ robot.playbackRate=robot.defaultPlaybackRate;
+ function showRobotRate(){
+   const rate=robot.playbackRate;
+   $('#robot-rate').textContent=rate+tr('× speed',' 倍速');
+ }
+ robot.addEventListener('ratechange',showRobotRate);
+ robotStart.addEventListener('click',()=>{
+   const focused=document.activeElement===robotStart;
+   robotStart.hidden=true;
+   robot.hidden=false;
+   if(focused)robot.focus({preventScroll:true});
+   // Native controls remain available if the browser declines playback.
+   robot.play().catch(()=>{});
+ });
  function playbackLabels(){
    label($('#motion'),window.touchScene.isPaused()?tr('Play animation','播放动画'):tr('Pause animation','暂停动画'));
    label($('#restart'),tr('Replay intro','重播开场'));
@@ -1533,6 +1558,7 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
    label($('#film-start'),tr('Play project film','播放项目短片'));
    for(const el of [$('#film'),$('#project-film')])el.setAttribute('aria-label',tr('Project film','项目短片'));
    playbackLabels();
+   showRobotRate();
    tabs.setAttribute('aria-label',tr('Hardware views','硬件视图'));
    selectPart(frame.dataset.detail);
    all('[data-video]').forEach(el=>label(el,tr('Play ','播放')+items[el.dataset.video].name[language]));
@@ -1586,6 +1612,7 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
        if(views[j]===frame)tabs.hidden=i!==j;
        views[j].classList.toggle('active',i===j);
      });
+     if(robot.parentElement.hidden)robot.pause();
    };
  });
  function open(kind){
@@ -1610,7 +1637,8 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
       media.play().catch(()=>{});
    }
  }
- views.forEach(view=>view.onclick=()=>open(view.dataset.video));
+ frame.onclick=()=>open();
+ $('[data-video=signals]').onclick=()=>open('signals');
  $('#dismiss').onclick=()=>player.close();
  player.addEventListener('click',e=>{
    if(e.target!==player)return;
@@ -1706,11 +1734,10 @@ function mediaUrl(kind){return 'media/'+kind+'.mp4'+(kind==='signals'?'?v=egg1':
  start.addEventListener('click',playFilm);
  film.addEventListener('play',reveal);
  film.addEventListener('error',()=>{reveal();error.hidden=false});
+ const videos=[film,document.querySelector('#human-press'),document.querySelector('#robot-press')];
  document.addEventListener('play',e=>{
    if(!(e.target instanceof HTMLVideoElement))return;
-   if(e.target!==film)film.pause();
-   const press=document.querySelector('#human-press');
-   if(e.target!==press)press.pause();
+   for(const video of videos)if(video!==e.target)video.pause();
  },true);
 })();
 
